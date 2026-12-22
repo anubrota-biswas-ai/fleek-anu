@@ -1,8 +1,8 @@
 # Motion graphics library
 
-40 editable motion graphics, rebuilt from measurements of a 92-second reference video: captions, name tags,
-headlines that pass behind a speaker, a line chart, a bento montage (whole or as 15 separate tiles), glass scenes,
-device mockups and an end card.
+54 editable motion graphics. 51 are rebuilt or adapted from a 92-second reference video: captions, name tags,
+headlines that pass behind a speaker, animated logos, dashboards, full-screen B-roll, a line chart, a bento montage (whole or as 15 separate tiles), glass scenes,
+device mockups and an end card. Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
 
 Open `dist/gallery.html` in a browser to preview every clip, change its text, step through it frame by frame, and copy the code or export command.
 
@@ -38,6 +38,21 @@ node motion/render.mjs headline-stretch --layer front
 
 Your editor makes the cut-out (Roto Brush, Magic Mask or similar). The kit does not remove backgrounds.
 
+## Cut away from the speaker
+
+The reference has no fades or wipes. It cuts straight to a graphic that is already moving, and the graphic slows down
+in about six frames. To get the same feel, export a clip as `--format mp4` and hard-cut to it on a stressed word. Cut
+back while it is still drifting.
+
+```bash
+node motion/render.mjs logo-spin --format mp4 --props '{"brand":"Acme"}' --image mark=icon.png,logo=logo.png
+```
+
+- **Logos:** `logo-card`, `logo-sign`, `logo-build`, `logo-spin`. `logo-card` and `logo-spin` go transparent with `--props '{"clear":true}'`.
+- **Dashboards:** `dash-globe`, `dash-carousel`, `dash-stats`, `dash-phone`, `dash-chart`, `dash-overview`, `dash-feed`, `dash-bars`.
+- **Your own photo:** `photo-shot --image image=team.jpg` adds the slow camera drift.
+- **Softer cut:** `dot-wipe` is a transparent overlay. Line up your cut with its 0.5 second mark.
+
 ## Use on a web page
 
 ```html
@@ -72,7 +87,7 @@ The clips move at 25 frames a second, as the reference does. Fonts are DM Sans a
 
 ## Files
 
-- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card)
+- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots)
 - `gallery.src.html`: the gallery page
 - `build.mjs`: rebuilds `dist/` after any change
 - `render.mjs`: the exporter
