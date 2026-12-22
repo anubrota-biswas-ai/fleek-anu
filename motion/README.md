@@ -91,6 +91,21 @@ python3 motion/transcribe.py talk.mp4 --language en --names "Milo" --out talk
 
 This writes word timings for `--words` and a subtitle file. Run it with `--help` for the options. Check names by hand.
 
+## Edit a finished cut
+
+```bash
+node motion/edit.mjs edit.js --src talk.mp4 --work folder --out final.mp4
+```
+
+This lays graphics and captions over a finished 1920 × 1080, 25 fps cut. It copies the sound untouched. `--still 1.5,20,61 --sheet look.jpg` draws single frames to check first.
+
+The edit file sets `window.Edit`:
+
+- `draw(c, t, X)`: draws the graphics for second `t`, in 1280 × 720 units. `X.bg` is the frame and `X.cut` is the person cut out, if there is a mask.
+- `data`: files from the work folder, given to `setup(data)`. Use it for the word timings from `transcribe.py`.
+- `mattes`: `{ file, from, to }`, grey masks for putting words behind the speaker.
+- `clean`: `{ file, from, to }`, repaired frames that replace a stretch of the source.
+
 ## Use on a web page
 
 ```html
@@ -132,3 +147,4 @@ The clips move at 25 frames a second, as the reference does. Fonts are DM Sans a
 - `gallery.src.html`: the gallery page
 - `build.mjs`: rebuilds `dist/` after any change
 - `render.mjs`: the exporter
+- `edit.mjs`: lays an edit over a finished cut
