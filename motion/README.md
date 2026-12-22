@@ -1,8 +1,9 @@
 # Motion graphics library
 
-54 editable motion graphics. 51 are rebuilt or adapted from a 92-second reference video: captions, name tags,
-headlines that pass behind a speaker, animated logos, dashboards, full-screen B-roll, a line chart, a bento montage (whole or as 15 separate tiles), glass scenes,
-device mockups and an end card. Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
+171 editable motion graphics in the milo.ai colours.
+
+- **117 from the website:** pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards, 3D block scenes, data flow diagrams, headlines, tickers and buttons.
+- **54 general clips:** 51 are rebuilt or adapted from a 92-second reference video (captions, name tags, headlines that pass behind a speaker, animated logos, dashboards, B-roll, a bento montage, glass scenes, device mockups, an end card). Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
 
 Open `dist/gallery.html` in a browser to preview every clip, change its text, step through it frame by frame, and copy the code or export command.
 
@@ -53,6 +54,43 @@ node motion/render.mjs logo-spin --format mp4 --props '{"brand":"Acme"}' --image
 - **Your own photo:** `photo-shot --image image=team.jpg` adds the slow camera drift.
 - **Softer cut:** `dot-wipe` is a transparent overlay. Line up your cut with its 0.5 second mark.
 
+## The Milo clips
+
+| Group | What is in it |
+| --- | --- |
+| Milo pixels | Corner gradients, a pixel wipe for cuts, pixel numbers, bars, padlock, skyline, horizon, magnifier |
+| Milo chats | Slack, Teams, WhatsApp, phones and answer windows, plus `milo-ask` and `milo-answer` to lay over a speaker |
+| Milo dashboards | The app, dashboards, audit log, pricing, comparison table, cards |
+| Milo scenes | Every 3D block scene, the hero, the iceberg, the canyon, the clouds |
+| Milo diagrams | Sources to answers, with and without a platform, timelines, "how it works" |
+| Milo elements | Headline, buttons, ticker, checklist, booking calendar, certificates |
+
+These go over your own footage with a transparent background: `pixel-wipe`, `pixel-corners`, `pixel-skyline`, `milo-ask`,
+`milo-answer`, `milo-steps`, `milo-ticker`, `milo-buttons`. Every other Milo clip has a "Transparent background" switch (`"clear": true`).
+
+Most of them are recordings of the live page, stored as shapes and words rather than video, so they stay sharp at any size
+and the words can be changed. Photos of real customers and staff were left out: those are picture slots.
+
+When the website changes, record a graphic again:
+
+```bash
+node motion/tools/record.mjs all
+```
+
+```bash
+node motion/tools/pack.mjs motion/out/site && node motion/build.mjs
+```
+
+`tools/site.json` lists every graphic, its page and how to find it. `tools/labels.json` holds the wording of the 3D scenes, whose labels are outlines on the page. `pack.mjs` replaces the whole set, so give it a folder that holds all of them.
+
+## Transcribe a talk
+
+```bash
+python3 motion/transcribe.py talk.mp4 --language en --names "Milo" --out talk
+```
+
+This writes word timings for `--words` and a subtitle file. Run it with `--help` for the options. Check names by hand.
+
 ## Use on a web page
 
 ```html
@@ -71,15 +109,16 @@ background, `layer: 'back' | 'front'`, `footage` (a video or image to draw under
 
 ## Caption marks
 
-`*word*` stays green, `{word}` gets curly braces, `{{word}}` gets braces and the code font, and `|` starts a new line.
+`*word*` stays blue, `{word}` gets curly braces, `{{word}}` gets braces and the code font, and `|` starts a new line.
 
 ## Rebrand
 
 Change the colours and fonts once in `Motion.theme` (top of `src/core.js`), then run `node motion/build.mjs`.
-"Northwind", the people and the pictures are samples. Every logo and picture slot takes your own file.
+The company names, figures, people and the pictures are samples. Every logo and picture slot takes your own file.
 
 ## What is exact and what is redrawn
 
+- **Recorded from the website:** the Milo clips use the page's own positions, colours and timing. The type is DM Sans, not the site's font. The magnifiers, travelling lights, canyon, hero lines and pixel horizon are redrawn to match.
 - **Measured from the video:** timing, frame positions, headline and caption positions. At rest, headline text and frame corners sit within about 2 px at 1280×720. Captions sit within about 4 px. Fast-moving frames can differ by more.
 - **Redrawn to resemble it:** the 3D glass objects, bank cards, hands, photos, people and app screens. These are drawings, not the original renders.
 
@@ -87,7 +126,9 @@ The clips move at 25 frames a second, as the reference does. Fonts are DM Sans a
 
 ## Files
 
-- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots)
+- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
+- `data/milo.json.gz`: the website recordings
+- `tools/`: records the website again
 - `gallery.src.html`: the gallery page
 - `build.mjs`: rebuilds `dist/` after any change
 - `render.mjs`: the exporter

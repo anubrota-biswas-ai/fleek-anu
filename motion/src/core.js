@@ -11,17 +11,17 @@
 
   /* ---------- theme: change these once to rebrand everything ---------- */
   M.theme = {
-    accent: '#94ff95',      // caption highlight, corner squares, chart line
-    glow: '#0dc45d',        // green wash behind headlines
-    lime: '#d0ff97',
-    forest: '#054a25',
-    ink: '#1c211d',
-    night: '#020014',       // end-card pills
-    green: '#0dc45d', cyan: '#2de1ed', pink: '#d83871', orange: '#f7ae1c', amber: '#f0a133',
+    accent: '#5cd0fa',      // caption highlight, corner squares, chart line
+    glow: '#1f4bd0',        // blue wash behind headlines
+    lime: '#84e6f6',
+    forest: '#0b1a2e',
+    ink: '#0b1a2e',
+    night: '#0b1a2e',       // end-card pills
+    green: '#2c66f2', cyan: '#5ccfff', pink: '#7a45ff', orange: '#8f7bff', amber: '#6a4cf2',
     text: '#ffffff',
     font: '"Motion Sans","DM Sans",system-ui,sans-serif',
     mono: '"Motion Mono","DM Mono",ui-monospace,monospace',
-    brand: 'Northwind'      // sample brand name used by the demo props
+    brand: 'milo.ai'        // drawn with the real lettering; any other name is typed
   };
 
   /* ---------- numbers ---------- */
@@ -171,7 +171,7 @@
     xs.forEach(x => ys.forEach(y => c.fillRect(x - d / 2 + .5, y - d / 2 + .5, d, d))); c.restore();
   };
 
-  /** Green wash that rises behind the speaker. p = 0..1 */
+  /** Blue wash that rises behind the speaker. p = 0..1 */
   M.GLOW = [0, 0, .1, .4, .63, .74, .8, .86, .92, .97, 1];
   M.glow = (c, p, color) => {
     if (p <= 0) return; const g = color || M.theme.glow;

@@ -152,7 +152,7 @@
   };
   M.define({
     id: 'name-tag', name: 'Name tag', group: 'Frames and labels', at: '0:00, 0:14, 0:25, 0:48', overlay: true, dur: 3.6, poster: .5,
-    props: { name: 'Maya Chen', role: 'Head of Design', org: 'Northwind', look: 0 },
+    props: { name: 'Maya Chen', role: 'Head of Design', org: 'Milo', look: 0 },
     note: 'Two corner squares split into four, the box stretches open, names slide in one by one, then it grows taller and the role rises from its bottom edge.',
     details: ['Frosted panel', 'Guides run to the screen edges', 'Keeps drifting 3.6 px a second', 'Folds away in four frames'],
     draw(c, t, p, env) { M.stageScene(c, env, p.look); M.speaker(c, env, 760, 1, 1); if (env.layer === 'back') return; if (env.stage) M.scrim(c, 1); M.nameTag(c, t, p, env, env.dur - .5); }
@@ -233,7 +233,7 @@
   M.define({
     id: 'headline-behind', name: 'Two lines behind the speaker', group: 'Headlines', at: '0:19', overlay: true, dur: 2.6, poster: .5,
     props: { line1: 'Asked a lot of', line2: 'RIGHT QUESTIONS', look: 0 },
-    note: 'The first line starts centred, then climbs to make room as the second line lands. Everything sits behind the speaker while a green wash rises.',
+    note: 'The first line starts centred, then climbs to make room as the second line lands. Everything sits behind the speaker while a blue wash rises.',
     details: ['Line one climbs 99 px', 'Three ruled guides', 'Soft shadow under the type'],
     draw(c, t, p, env) {
       const a = fit(c, p.line1, { size: 139, weight: 450, ls: -.045 }, 1080), b = fit(c, p.line2, { size: 141, weight: 450, ls: -.05 }, 1130);
@@ -254,7 +254,7 @@
   };
   M.define({
     id: 'headline-build', name: 'Headline with name tag', group: 'Headlines', at: '0:25', overlay: true, dur: 3.4, poster: .5,
-    props: { line1: 'Northwind', line2: 'Nailed The Story.', name: 'Priya Nair', role: 'Senior PMM', org: 'Northwind', look: 1 },
+    props: { line1: 'Milo', line2: 'Nailed The Story.', name: 'Priya Nair', role: 'Senior PMM', org: 'Milo', look: 1 },
     note: 'The name tag and the headline share the same guides, so the whole screen reads as one layout being assembled.',
     details: ['Headline waits six frames for the tag', 'Seven guides at once', 'Second line lands word by word'],
     draw(c, t, p, env) {
@@ -342,7 +342,7 @@
 
   M.define({
     id: 'headline-offset', name: 'Staggered sign-off', group: 'Headlines', at: '1:28', overlay: true, dur: 2.6, poster: .7,
-    props: { line1: 'recommend', line2: 'Northwind', look: 0 },
+    props: { line1: 'recommend', line2: 'Milo', look: 0 },
     note: 'Top line aligns left and sits behind, bottom line aligns right and sits in front. Both drift inwards from opposite sides.',
     details: ['Lines enter from opposite sides', 'Guides slide with them'],
     draw(c, t, p, env) {
@@ -354,8 +354,8 @@
   });
 
   M.define({
-    id: 'glow-wash', name: 'Green wash', group: 'Frames and labels', at: 'every headline', overlay: true, dur: 2.4, poster: .7,
-    props: { strength: 1, color: '#0dc45d', look: 1 },
+    id: 'glow-wash', name: 'Blue wash', group: 'Frames and labels', at: 'every headline', overlay: true, dur: 2.4, poster: .7,
+    props: { strength: 1, color: '#2c66f2', look: 1 },
     note: 'The colour that rises from the floor behind a speaker on every headline. Half strength by frame four.',
     details: ['Starts at 385 px down', '61% at the bottom edge', 'Always behind the speaker'],
     draw(c, t, p, env) { behind(c, env, p, () => M.glow(c, p.strength * curve(M.GLOW, t * 25) * (1 - inv(t, env.dur - .3, env.dur - .1)), p.color), null, 640, 1, 2); }
@@ -366,7 +366,7 @@
   M.define({
     id: 'uplift-chart', name: 'Line chart behind the speaker', group: 'Data', at: '1:18', overlay: true, dur: 3.2, poster: .7,
     props: { points: '269, 279, 215, 221, 181, 206, 143', reach: .72, text: 'We are looking for *uplift*', look: 1 },
-    note: 'A selection frame drags open to reveal a ghosted chart. The green line then draws itself through it, racing first and easing to a crawl.',
+    note: 'A selection frame drags open to reveal a ghosted chart. The blue line then draws itself through it, racing first and easing to a crawl.',
     details: ['Ghost shows the future', 'Square, glowing head', 'Grid columns land on each point', 'Line never quite stops'],
     draw(c, t, p, env) {
       const ys = String(p.points).split(',').map(Number).filter(n => !isNaN(n)), base = [590, 643, 822, 904, 1006, 1118, 1227];
@@ -386,7 +386,7 @@
           for (let i = 0; i < xs.length; i++) { if (xs[i] <= hx) P.push([xs[i], ys[i]]); else { hy = lerp(ys[i - 1], ys[i], (hx - xs[i - 1]) / (xs[i] - xs[i - 1])); break; } hy = ys[i]; }
           P.push([hx, hy]);
           c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.lineTo(hx, 340); c.lineTo(xs[0], 340); c.closePath();
-          c.fillStyle = lin(c, 0, Math.min(...P.map(q => q[1])), 0, 338, [[0, 'rgba(70,200,70,.55)'], [1, 'rgba(70,200,70,0)']]); c.fill();
+          c.fillStyle = lin(c, 0, Math.min(...P.map(q => q[1])), 0, 338, [[0, 'rgba(90,175,255,.55)'], [1, 'rgba(90,175,255,0)']]); c.fill();
           c.save(); c.shadowColor = T.accent; c.shadowBlur = 10; c.strokeStyle = T.accent; c.lineWidth = 4; c.lineJoin = 'round';
           c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); c.shadowBlur = 16; c.fillStyle = T.accent; c.fillRect(hx - 9.5, hy - 9.5, 19, 19); c.restore();
         }

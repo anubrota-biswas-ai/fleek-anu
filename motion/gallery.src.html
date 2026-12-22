@@ -1,46 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Motion graphics library</title>
-<meta name="claude:search" content="A library of 54 editable motion graphics for video: captions, name tags, headlines that pass behind a speaker, animated logos, dashboards, full-screen B-roll, a bento montage, glass scenes, device mockups, a line chart and an end card. Pick a clip, change its text, scrub it frame by frame and copy the code or export command. Dark green stage with lime accents. Also: lower thirds, kinetic typography, title templates, animation presets.">
+<meta name="claude:search" content="A library of 171 editable motion graphics for milo.ai videos, in the Milo colours of navy, blue, cyan and violet. 117 come from the website: pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards with a magnifier, 3D block scenes, data flow diagrams, headlines, tickers and buttons. 54 are general: captions, name tags, headlines behind a speaker, logo reveals, B-roll, a bento montage, glass scenes and device mockups. Pick a clip, change its text, scrub it frame by frame and copy the code or export command.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d120f);--ink:light-dark(#141a15,#eaf2e6);--soft:light-dark(#566057,#a3b0a4);--line:light-dark(#dfe5dc,#263029);--deep:#063d20;--deep2:#0a5029;--lime:#d0ff97;--mint:#94ff95;--link:light-dark(#0a6b38,#94ff95)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#081126);--ink:light-dark(#0b1a2e,#e9f0fb);--soft:light-dark(#4d5c70,#9fb0c8);--line:light-dark(#dbe3ee,#22304c);--deep:#06142e;--deep2:#10244a;--sky:#5ccfff;--link:light-dark(#1f55dd,#7cc4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Motion Sans",system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1320px;margin:auto;padding-inline:20px}
-.top{background:var(--deep);color:#eefbe6;padding-block:22px 34px}
+.top{color-scheme:dark;background:var(--deep);color:#eef5ff;padding-block:22px 34px}
 h1{font-size:32px;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0}
-.head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}.head p{margin:0;color:#b9d9bd}
+.head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}.head p{margin:0;color:#a9bcd8}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}
 .screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
-.screen.clear{background:repeating-conic-gradient(#33473a 0 25%,#2a3b31 0 50%) 0 0/28px 28px}
+.screen.clear{background:repeating-conic-gradient(#1c2f55 0 25%,#14244a 0 50%) 0 0/28px 28px}
 .screen canvas{width:100%;height:100%;display:block}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 button,select,input{font:inherit;font-size:16px;color:inherit}
-.bar button,.bar select,.copy{height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #2f7049;background:var(--deep2);color:#eefbe6;cursor:pointer}
-.bar button:hover,.bar select:hover,.copy:hover{background:#10653a}
-#play{background:var(--lime);color:#0b2414;border-color:var(--lime);width:88px;font-weight:600}
-.bar input[type=range]{flex:1 1 200px;height:44px;accent-color:var(--mint);margin:0}
-#time{font-variant-numeric:tabular-nums;min-width:118px;color:#c8e4c8}
-:focus-visible{outline:3px solid var(--mint);outline-offset:2px}main :focus-visible{outline-color:var(--link)}
-h2{font-size:25px;line-height:1.12;font-weight:500;letter-spacing:-.025em;margin:0 0 8px}.info p{margin:0 0 12px;color:#cfe6d0}
-.info ul{margin:0 0 16px;padding-left:18px;color:#b9d9bd;font-size:15px}
-.fields{display:grid;gap:10px}.fields label{display:grid;gap:3px;font-size:14px;color:#b9d9bd}
-.fields input:not([type=checkbox]):not([type=color]):not([type=file]){height:44px;border-radius:8px;border:1px solid #2f7049;background:#04301a;color:#fff;padding:0 12px;width:100%}
-.fields input[type=color]{height:44px;width:100%;border-radius:8px;border:1px solid #2f7049;background:#04301a;padding:4px}
-.fields input[type=file]{font-size:14px;min-height:44px;padding-top:8px}.fields .chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--mint)}
+.bar button,.bar select,.copy{height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #36548c;background:var(--deep2);color:#eef5ff;cursor:pointer}
+.bar button:hover,.bar select:hover,.copy:hover{background:#1a3568}
+#play{background:var(--sky);color:#06142e;border-color:var(--sky);width:88px;font-weight:600}
+.bar input[type=range]{flex:1 1 200px;height:44px;accent-color:var(--sky);margin:0}
+#time{font-variant-numeric:tabular-nums;min-width:118px;color:#bcd0ec}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}main :focus-visible{outline-color:var(--link)}
+h2{font-size:25px;line-height:1.12;font-weight:500;letter-spacing:-.025em;margin:0 0 8px}.info p{margin:0 0 12px;color:#d3e0f2}
+.info ul{margin:0 0 16px;padding-left:18px;color:#a9bcd8;font-size:15px}
+.fields{display:grid;gap:10px}.fields label{display:grid;gap:3px;font-size:14px;color:#a9bcd8}
+.fields input:not([type=checkbox]):not([type=color]):not([type=file]){height:44px;border-radius:8px;border:1px solid #36548c;background:#0a1c3f;color:#fff;padding:0 12px;width:100%}
+.fields input[type=color]{height:44px;width:100%;border-radius:8px;border:1px solid #36548c;background:#0a1c3f;padding:4px}
+.fields input[type=file]{font-size:14px;min-height:44px;padding-top:8px}.fields .chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--sky)}
 #reset{margin-top:12px}
 main{padding-block:34px 70px}
 .find{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px}.find input{height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:transparent;flex:0 1 320px}.find span{color:var(--soft)}
 main h3{font-size:21px;font-weight:500;letter-spacing:-.02em;margin:30px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px 16px}
-.card{display:block;border:0;background:none;padding:0;text-align:left;cursor:pointer}.card canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#18211b}
+.card{display:block;border:0;background:none;padding:0;text-align:left;cursor:pointer}.card canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#13203c}
 .card b{display:block;font-weight:500;line-height:1.25;margin-top:8px}.card span{color:var(--soft);font-size:14px}.card[aria-pressed=true] canvas{outline:3px solid var(--link);outline-offset:3px}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px;margin-top:52px;border-top:1px solid var(--line);padding-top:34px}.use p{color:var(--soft);margin:0 0 12px;max-width:62ch}
-pre{overflow-x:auto;background:#052b17;color:#d9f6d3;padding:16px;border-radius:8px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+pre{overflow-x:auto;background:#06142e;color:#d8e8ff;padding:16px;border-radius:8px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
 @media(max-width:940px){.stage{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
 @media(max-width:600px){.top{padding-block:16px 26px}h1{font-size:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.w{padding-inline:16px}.use{margin-top:36px}}
 [hidden]{display:none!important}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.jump a:hover{border-color:var(--link);color:var(--link)}section[id]{scroll-margin-top:12px}
 </style></head><body>
 <header class="top"><div class="w">
 <div class="head"><h1>Motion graphics library</h1><p id="count">Pick a clip, change the words, copy it out.</p></div>
@@ -54,6 +55,7 @@ pre{overflow-x:auto;background:#052b17;color:#d9f6d3;padding:16px;border-radius:
 </div></header>
 <main class="w">
 <div class="find"><input id="q" type="search" placeholder="Find a clip" aria-label="Find a clip"><span id="found"></span></div>
+<nav class="jump" id="jump" aria-label="Groups"></nav>
 <div id="groups"></div>
 <div class="use"><section><h2>For a video editor</h2><p>Run this from the repo. It writes a transparent ProRes file for Premiere, Final Cut, Resolve or After Effects, with the words you typed above.</p><pre id="cmd"></pre><button class="copy" id="copycmd">Copy command</button></section>
 <section><h2>For a web page</h2><p>One script, no other files. The fonts are inside it.</p><pre id="code"></pre><button class="copy" id="copycode">Copy code</button></section></div>
@@ -61,9 +63,9 @@ pre{overflow-x:auto;background:#052b17;color:#d9f6d3;padding:16px;border-radius:
 <script>/*__KIT__*/</script>
 <script>{
 const $=i=>document.getElementById(i),M=Motion,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const NAMES={mark:'Square mark picture',color1:'First colour',color2:'Second colour',kpis:'Figures (name: value, split with | )',rows:'Rows (name: value, split with | )',payments:'Payments (place: amount, split with | )',stats:'Figures (split them the same way as the sample)',labels:'Labels, split with |',captions:'Card names',points:'Chart values, separated by commas',bars:'Bar values, separated by commas',start:'Starting total',drift:'Camera drift (0 is still)',done:'Message when paid',prefix:'Before the number',suffix:'After the number',line1:'Line one',line2:'Line two',word:'Big word',word1:'First word',word2:'Second word',stretch:'Letter to stretch',org:'Company',text:'Text ( | starts a new line)',a:'First text',b:'Second text',c:'Third text ( | for two lines)',a1:'Top, first',a2:'Bottom, first',b1:'Top, second',b2:'Bottom, second',look:'Sample room (0 or 1)',y:'Height on screen',stagger:'Seconds between words',reach:'How far the line gets (0 to 1)',stat:'Number',statSuffix:'After the number',statLabel:'Label',count:'Number',countPrefix:'Before the number',countSuffix:'After the number',countSub:'Small line',payName:'Alert name',payAmount:'Alert amount',typeLabel:'Small label',colors:'Colours, separated by commas',clear:'Transparent background',image:'Picture',image1:'Portrait picture',image2:'First picture',image3:'Second picture',image4:'Small picture',logo:'Logo picture',cta1:'First button',cta2:'Second button',url:'Web address',sub:'Small text',next:'Next heading',glyph:'Symbol',network:'Badge',cardNo:'Card number line',scrim:'Dark fade (0 to 1)',client1:'First label',client2:'Second label',posterCta:'Small call to action',uptimeLabel:'Label ( | for a new line)',eyebrow:'Small heading'};
-const label=k=>(k==='points'&&cur==='uplift-chart'?'Chart heights, top is 0':NAMES[k])||k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()).replace(/ ([A-Z])/g,(_,c)=>' '+c.toLowerCase());
-let cur='name-tag',P={},player=null;const pics={};
+const NAMES={agents:'Agents, split with |',steps:'Steps, split with |',panels:'Panels (name: line, split with | )',user:'Who asks',question:'Question',answer:'Answer ( | starts a new line)',highlight:'Rows to turn violet',legend:'Key, split with |',find:'Point to catch, from 0',times:'Times, separated by commas',slot:'Time to pick, from 0',firstDay:'First weekday (0 is Monday)',days:'Days in the month',dark:'Dark version',reverse:'From the right',showName:'Show the name',button2:'Second button',mark:'Square mark picture',color1:'First colour',color2:'Second colour',kpis:'Figures (name: value, split with | )',rows:'Rows (name: value, split with | )',payments:'Payments (place: amount, split with | )',stats:'Figures (split them the same way as the sample)',labels:'Labels, split with |',captions:'Card names',points:'Chart values, separated by commas',bars:'Bar values, separated by commas',start:'Starting total',drift:'Camera drift (0 is still)',done:'Message when paid',prefix:'Before the number',suffix:'After the number',line1:'Line one',line2:'Line two',word:'Big word',word1:'First word',word2:'Second word',stretch:'Letter to stretch',org:'Company',text:'Text ( | starts a new line)',a:'First text',b:'Second text',c:'Third text ( | for two lines)',a1:'Top, first',a2:'Bottom, first',b1:'Top, second',b2:'Bottom, second',look:'Sample room (0 or 1)',y:'Height on screen',stagger:'Seconds between words',reach:'How far the line gets (0 to 1)',stat:'Number',statSuffix:'After the number',statLabel:'Label',count:'Number',countPrefix:'Before the number',countSuffix:'After the number',countSub:'Small line',payName:'Alert name',payAmount:'Alert amount',typeLabel:'Small label',colors:'Colours, separated by commas',clear:'Transparent background',image:'Picture',image1:'Portrait picture',image2:'First picture',image3:'Second picture',image4:'Small picture',logo:'Logo picture',cta1:'First button',cta2:'Second button',url:'Web address',sub:'Small text',next:'Next heading',glyph:'Symbol',network:'Badge',cardNo:'Card number line',scrim:'Dark fade (0 to 1)',client1:'First label',client2:'Second label',posterCta:'Small call to action',uptimeLabel:'Label ( | for a new line)',eyebrow:'Small heading'};
+const label=k=>(def().rec&&/^image\d/.test(k)?'Picture '+k.slice(5):def().rec&&/^words\d/.test(k)?'Words '+k.slice(5):k==='points'&&cur==='uplift-chart'?'Chart heights, top is 0':NAMES[k])||k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()).replace(/ ([A-Z])/g,(_,c)=>' '+c.toLowerCase());
+let cur='pixel-lens',P={},player=null;const pics={};
 const def=()=>M.byId[cur],full=()=>({...P,...(pics[cur]||{})}),changed=()=>Object.fromEntries(Object.entries(P).filter(([k,v])=>v!==def().props[k]));
 const q1=s=>"'"+s.replace(/'/g,"'\\''")+"'";
 function code(){const c=changed(),j=JSON.stringify(c),has=Object.keys(c).length;
@@ -87,14 +89,14 @@ $('scrub').oninput=e=>{player.pause();player.seek(e.target.value/1000*def().dur)
 $('speed').onchange=()=>player.set({},{speed:+$('speed').value});$('stagesel').onchange=$('layer').onchange=()=>player.set({},stage());
 $('reset').onclick=()=>{delete pics[cur];open(cur)};
 const copy=(b,s)=>$(b).onclick=async()=>{const w=$(b).textContent;try{await navigator.clipboard.writeText($(s).textContent);$(b).textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($(s));getSelection().removeAllRanges();getSelection().addRange(r);$(b).textContent='Selected, press copy'}setTimeout(()=>$(b).textContent=w,1600)};copy('copycmd','cmd');copy('copycode','code');
-const order=['Captions','Frames and labels','Headlines','Animated logos','Dashboards','B-roll shots','Data','Bento montage','Bento tiles','Scenes','Devices','Outro'];
-for(const g of order){const s=document.createElement('section'),h=document.createElement('h3'),d=document.createElement('div');h.textContent=g;d.className='grid';
+const order=['Milo pixels','Milo chats','Milo dashboards','Milo scenes','Milo diagrams','Milo elements','Captions','Frames and labels','Headlines','Animated logos','Dashboards','B-roll shots','Data','Bento montage','Bento tiles','Scenes','Devices','Outro'];
+for(const g of order){const s=document.createElement('section'),h=document.createElement('h3'),d=document.createElement('div');h.textContent=g;s.id='g-'+g.toLowerCase().replace(/ /g,'-');$('jump').append(Object.assign(document.createElement('a'),{href:'#'+s.id,textContent:g,onclick(e){e.preventDefault();s.scrollIntoView({behavior:still?'auto':'smooth'})}}));d.className='grid';
  for(const c of M.clips.filter(c=>c.group===g)){const b=document.createElement('button'),v=document.createElement('canvas'),n=document.createElement('b'),m=document.createElement('span');b.className='card';b.id='card-'+c.id;b.dataset.id=c.id;b.setAttribute('aria-pressed','false');v.width=480;v.height=270;n.textContent=c.name;m.textContent=c.dur+' s';b.append(v,n,m);d.append(b);
  b.onclick=()=>{try{history.replaceState(null,'','#'+c.id)}catch{}open(c.id);scrollTo({top:0,behavior:still?'auto':'smooth'})};let h1=null;const go=()=>{if(!still&&!h1)h1=M.play(v,c.id,{},{})},stop=()=>{if(h1){h1.destroy();h1=null;M.render(v,c.id,c.dur*c.poster,{},{stage:true})}};
  b.onpointerenter=e=>{if(e.pointerType==='mouse')go()};b.onpointerleave=stop;b.onfocus=()=>{if(b.matches(':focus-visible'))go()};b.onblur=stop}
  s.append(h,d);$('groups').append(s)}
 const find=()=>{const q=$('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#groups section').forEach(s=>{let a=0;s.querySelectorAll('.card').forEach(b=>{const c=M.byId[b.dataset.id],hit=!q||(c.name+' '+c.note+' '+c.group+' '+c.id).toLowerCase().includes(q);b.hidden=!hit;a+=hit});s.hidden=!a;n+=a});$('found').textContent=n?`${n} clip${n===1?'':'s'}`:'No clip matches that. Try a shorter word.'};$('q').oninput=find;find();
-M.ready().then(()=>{const start=d=>{const id=location.hash.slice(1);if(d&&d.q){$('q').value=d.q;find()}open(d&&M.byId[d.cur]?d.cur:M.byId[id]?id:'headline-stretch',d&&d.P,d&&d.t)};const hot=window.claude&&window.claude.hot;
+M.ready().then(()=>{const start=d=>{const id=location.hash.slice(1);if(d&&d.q){$('q').value=d.q;find()}open(d&&M.byId[d.cur]?d.cur:M.byId[id]?id:'pixel-lens',d&&d.P,d&&d.t)};const hot=window.claude&&window.claude.hot;
  hot&&hot.snapshot&&hot.snapshot(()=>({cur,P,t:player?player.time:0,q:$('q').value}));if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
  addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(M.byId[id]&&id!==cur)open(id)});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);const c=M.byId[e.target.parentNode.dataset.id];M.render(e.target,c.id,c.dur*c.poster,{},{stage:true})}}),{rootMargin:'300px'});document.querySelectorAll('.card canvas').forEach(v=>io.observe(v))});
