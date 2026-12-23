@@ -11,12 +11,14 @@ description: Study a reference video and rebuild its captions, motion graphics a
 2. `python3 motion/prep.py shots reference.mp4 --work folder` for the cuts and a picture of each shot.
 3. For every graphic, pull each frame of its entrance and exit (`ffmpeg -ss 12.4 -i reference.mp4 -frames:v 30 folder/f%03d.png`) and look at them. Entrances often take 5 to 12 frames, and the character is in those frames.
 4. Measure rather than guess: positions, sizes, spacing, colours, how far things move and in how many frames. Write the numbers down as a curve, one value per frame.
-5. Tell the person what you found as a short list: the type of thing, when it appears and what makes it work. Note what the video leaves out too, such as captions that stop when a graphic is up.
+5. Study the sound as closely as the picture. `ffmpeg -i reference.mp4 -vn ref.wav`, then draw a spectrogram and the loudness over time, and line both up with the cuts. Note the tempo, where the music stops, what comes in when, and which sound goes with which movement. The silences before a reveal usually matter most.
+6. Tell the person what you found as a short list: the type of thing, when it appears and what makes it work. Note what the video leaves out too, such as captions that stop when a graphic is up.
 
 ## Rebuild it
 
 - Copy the idea, the layout and the timing. Do not reuse the reference's footage, logos, wording or people. Draw everything again.
 - Ask whose colours and fonts to use. If it is for milo.ai, use the Milo colours and ask for a font pair from `motion/styles/fonts.jpg`.
+- Make new sounds and music in `motion/src/sound.js`. Never lift audio from the reference.
 - Build each part with the `add-motion-graphic` skill.
 - Put a frame of yours next to the same frame of the reference and compare. Fix what differs, then look again.
 

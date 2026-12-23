@@ -6,6 +6,8 @@
  *   Motion.story({ font, mark, images, mattes, clean, captions, shots })  returns the edit for motion/edit.mjs
  *   font: a pair from src/pairs.js. mark: an element from src/pairs.js, a list of them, or 'none'.
  *   shots: [['words', 0, 2.98, {...}], ['ask', 5, 8.5, {...}], ...]   [part, start, end, settings], in seconds
+ *   sound: leave it out and the sound of the cut is not touched. { effects: true } adds the sounds that belong to the clips,
+ *     { extra: [['tick', 4.2]] } adds your own, { music: { bed: 'groove' } } adds a music bed, { gain: -3 } turns it all down.
  *
  * Inside a part, d is seconds since the part began. Cues are given the same way.
  */
@@ -170,9 +172,12 @@
   /** The last shot dips to black, then the end card in the footage fades up untouched. d = 0 is the cut. */
   const end = (c, d) => { const a = d < 0 ? inv(d, -.48, -.04) : 1 - ease(clamp((d - .08) / .72)); if (a > 0) { c.fillStyle = `rgba(0,0,0,${a})`; c.fillRect(0, 0, 1280, 720); } };
 
+  /** A cut that zooms: the shot rushes in, and the next one takes over the speed. The time is the cut. p: { across, down } */
+  const PUNCH = [-.29, .42];
+
   /** Any other clip from the library. p: { id, props }. Clips made to sit over a shot go round the person if there is a mask. */
   const library = (c, d, p, X) => {
-    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to }), draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, p.props), Object.assign({}, env, o)); c.restore(); };
+    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to, shot: X.bg }), img = {}, own = 'type' in L.props && typeof X.font === 'string' ? { type: X.font } : {}; Object.entries(p.pictures || {}).forEach(([k, n]) => { img[k] = X.images[n]; }); const draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, own, p.props, img), Object.assign({}, env, o)); c.restore(); };
     if (!L.overlay) draw({ stage: true }); else if (X.cut) { draw({ layer: 'back', front: false }); c.drawImage(X.cut, 0, 0, 1280, 720); draw({ layer: 'front', back: false }); } else draw({});
   };
 
@@ -181,7 +186,7 @@
     ask: { draw: ask, z: 2, quiet: (a, z) => [a, z] }, sheet: { draw: sheet, z: 2 }, flow: { draw: flow, z: 2, light: (a, z) => [a, z - .04] }, trends: { draw: trends, z: 2 }, forecast: { draw: forecast, z: 2 },
     tasks: { draw: tasks, z: 2, quiet: (a, z, p) => [a, a + taskEnd(p) + .05] }, crm: { draw: crm, z: 2 }, panel: { draw: panel, z: 2, light: (a, z) => [a + .26, z - .36] }, hub: { draw: hub, z: 2 },
     clip: { draw: library, z: 2, quiet: (a, z, p) => M.byId[p.id].overlay ? [0, 0] : [a, z] },
-    name: { draw: name, z: 2, quiet: (a, z) => [a, z] }, wipe: { draw: wipe, z: 3 }, end: { draw: end, z: 6 }, words: { z: 1 }
+    name: { draw: name, z: 2, quiet: (a, z) => [a, z] }, wipe: { draw: wipe, z: 3 }, punch: { draw() {}, z: 0 }, end: { draw: end, z: 6 }, words: { z: 1 }
   };
 
   /** Turn a plain list of shots into an edit. */
@@ -190,17 +195,19 @@
     const W = shots.filter(s => s.kind === 'words').map(s => Object.assign(s, { a: s.a, b: s.z, lines: dress(linesOf(s.p, s.p.head || spec.head || [606, 846]), s.p.font || spec.font, spec.names), under: s.p.under, mark: s.p.mark ?? spec.mark })), G = shots.filter(s => s.kind !== 'words').sort((p, q) => p.part.z - q.part.z);
     const near = k => shots.filter(s => s.part[k]).map(s => s.part[k](s.a, s.z, s.p)), quiet = near('quiet').concat(cap.quiet || []), light = near('light').concat(cap.light || []), images = {}; let CAP = [];
     const isLight = t => light.some(q => t >= q[0] && t < q[1]);
+    const snd = spec.sound, sound = snd && { music: snd.music, gain: snd.gain || 0, voice: snd.voice ?? 0, cues: (snd.effects === false ? [] : shots.flatMap(s => s.kind === 'clip' && s.p.sound !== false ? M.cues(s.p.id, s.p.props).filter(q => q[1] < (s.z ?? 1e9) - s.a).map(([n, t, o]) => [n, s.a + t, o]) : s.kind === 'punch' ? [['sweep', s.a - .24, { len: .3, gain: -5 }]] : [])).concat(snd.extra || []) };
     return {
-      data: Object.assign({ words: spec.words || 'words.json' }, spec.images), clean: spec.clean, mattes: spec.mattes, shots, get captions() { return CAP; },
+      sound, length: Math.max(0, ...shots.map(s => s.z || s.a)), data: Object.assign((cap.text || '').trim() || W.length || spec.words ? { words: spec.words || 'words.json' } : {}, spec.images), clean: spec.clean, mattes: spec.mattes, shots, get captions() { return CAP; },
       setup(D) {
-        const T = D.words; Object.assign(images, D); W.forEach(b => { const L = b.lines.flatMap(l => l.words); timed(L, T, T.findIndex(w => w.start > b.a - .75), b.b); L.forEach(w => w.t = Math.max(w.t - .03, b.a)); });
+        const T = D.words || []; Object.assign(images, D); W.forEach(b => { const L = b.lines.flatMap(l => l.words); timed(L, T, T.findIndex(w => w.start > b.a - .75), b.b); L.forEach(w => w.t = Math.max(w.t - .03, b.a)); });
         const busy = t => quiet.some(q => t > q[0] && t < q[1]) || W.some(b => t >= b.a - .02 && t < b.b); let k = Math.max(0, T.findIndex(w => w.start > (cap.from ?? -1)));
         CAP = (cap.text || '').trim().split(/[\n|]/).filter(l => l.trim()).map(l => { const L = tokens(l); while (T[k] && busy(T[k].start)) k++; if (!T[k]) throw new Error('No speech left for the caption "' + l + '"'); k = timed(L, T, k, T[k].start + 9); const m = L.filter(w => w.brace && / /.test(w.s)); if (m.length) k += m[0].s.split(' ').length - 1; return { words: L, a: L[0].t - .03, z: Math.max(...L.map(w => w.e || 0)) }; });
         CAP.forEach((l, i) => { const n = CAP[i + 1], B = W.find(b => b.b > l.a + .05); l.b = Math.min(l.z + .6, n ? n.a : 1e9, B && B.a > l.a ? B.a : 1e9); });
       },
       draw(c, t, X) {
-        X = Object.assign({ images, font: spec.font }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
-        fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); G.filter(g => g.part.z < 6).forEach(run); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite, spec.font); G.filter(g => g.part.z === 6).forEach(run);
+        X = Object.assign({ images, font: spec.font }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'punch' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
+        const zoom = G.find(g => g.kind === 'punch' && t > g.a + PUNCH[0] && t < g.a + PUNCH[1]), graphics = () => G.filter(g => g.part.z < 6).forEach(run); if (zoom) M.punch(c, t - zoom.a, zoom.p, () => { c.drawImage(X.bg, 0, 0, 1280, 720); graphics(); });
+        fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); if (!zoom) graphics(); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite, spec.font); G.filter(g => g.part.z === 6).forEach(run);
       }
     };
   };

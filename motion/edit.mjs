@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-// Lay an edit (graphics, captions, cut-outs) over a finished cut. The sound is copied untouched.
+// Lay an edit (graphics, captions, cut-outs) over a finished cut. The sound is copied untouched, unless the edit asks for effects or music.
 //   node motion/edit.mjs motion/edit.js --src talk.mp4 --work folder --out final.mp4
 //   add --still 1.5,20,61 --sheet look.jpg   to check single frames instead
 //   --from 40 --to 60    only that stretch     --crf 16   picture quality (lower is better)     --jobs 4
+//   leave out --src for a video made only of graphics. It lasts as long as the last part.
 // The work folder holds what the edit names: words.json, cut-out masks (grey video) and repaired stretches.
 import fs from 'fs'; import path from 'path'; import http from 'http'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module'; import { kit } from './build.mjs';
 const A = process.argv.slice(2), o = {}; let file; for (let i = 0; i < A.length; i++) A[i].startsWith('--') ? o[A[i].slice(2)] = A[++i] : file = A[i];
-if (!file || !o.src) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 7).join('\n')); process.exit(1); }
+if (!file) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 8).join('\n')); process.exit(1); }
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire('/')('playwright'); }
-const W = 1920, H = 1080, FPS = 25, N = W * H, work = path.resolve(o.work || '.'), code = fs.readFileSync(file, 'utf8'), src = path.resolve(o.src);
+const W = 1920, H = 1080, FPS = 25, N = W * H, work = path.resolve(o.work || '.'), code = fs.readFileSync(file, 'utf8'), src = o.src && path.resolve(o.src);
 const read = f => JSON.parse(fs.readFileSync(path.join(work, f), 'utf8'));
-const total = Math.round(+execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', src]).toString().trim());
+const frames = () => Math.round(+execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', src]).toString().trim());
 /** Frames of a video in order, one buffer at a time. */
 const reader = (f, first, fmt, bytes) => {
   const v = fmt === 'gray' ? 'format=gray' : 'scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=accurate_rnd+full_chroma_int+full_chroma_inp+bicubic,format=rgba';
@@ -29,11 +30,11 @@ const page = async (b, job) => {
       if (jpg) return O.toDataURL('image/jpeg', .9); // send back only the rows that changed, as runs of [first row, rows]
       const o = c.getImageData(0, 0, 1920, 1080).data, P = new Uint32Array(raw.buffer), Q = new Uint32Array(o.buffer), runs = []; for (let y = 0; y < 1080; y++) { let d = false; for (let i = y * 1920, e = i + 1920; i < e; i++) if (P[i] !== Q[i]) { d = true; break; } if (!d) continue; const l = runs.at(-1); if (l && l[0] + l[1] === y) l[1]++; else runs.push([y, 1]); }
       await fetch('/', { method: 'POST', body: new Blob([new Uint32Array([runs.length, ...runs.flat()]), ...runs.map(([y, h]) => o.subarray(y * 7680, (y + h) * 7680))]) }); }; }, D);
-  return { p, need, close: async () => { await p.close(); srv.close(); srv.closeAllConnections(); } };
+  return { p, need, job, close: async () => { await p.close(); srv.close(); srv.closeAllConnections(); } };
 };
 /** Draw frames a..b-1 with one browser page, handing each to `out`. */
 const run = async (a, z, out, still) => {
-  const b = await pw.chromium.launch(), job = {}; const g = await page(b, job), inR = (L, n) => L.find(m => n >= Math.round(m.from * FPS) && n < Math.round(m.to * FPS)); let main = reader(src, a, 'rgba', N * 4), side = null, sideOf = null, mat = null, matOf = null;
+  const b = await pw.chromium.launch(), job = {}; const g = await page(b, job), inR = (L, n) => L.find(m => n >= Math.round(m.from * FPS) && n < Math.round(m.to * FPS)); let main = src ? reader(src, a, 'rgba', N * 4) : { next: async () => blank, end() {} }, side = null, sideOf = null, mat = null, matOf = null;
   for (let n = a; n < z; n++) {
     const f = await main.next(); if (!f) break; const cl = inR(g.need.clean, n), m = inR(g.need.mattes, n);
     if (cl !== sideOf) { side && side.end(); sideOf = cl; side = cl ? reader(path.join(work, cl.file), n - Math.round(cl.from * FPS), 'rgba', N * 4) : null; } if (m !== matOf) { mat && mat.end(); matOf = m; mat = m ? reader(path.join(work, m.file), n - Math.round(m.from * FPS), 'gray', N) : null; }
@@ -42,15 +43,19 @@ const run = async (a, z, out, still) => {
   }
   main.end(); side && side.end(); mat && mat.end(); await g.close(); await b.close();
 };
-const jobs = +(o.jobs || 4), t0 = Date.now();
+const jobs = +(o.jobs || 4), t0 = Date.now(), blank = Buffer.alloc(src ? 0 : N * 4, 255);
+/** What the edit says about its length and sound, and the finished sound track as a wav file if there is one. */
+const about = async out => { const b = await pw.chromium.launch(), job = {}, g = await page(b, job), A = await g.p.evaluate(() => ({ length: Edit.length || 0, sound: Edit.sound || null })), n = src ? frames() : Math.round(A.length * FPS); if (!n) throw new Error('Give a cut with --src, or an edit with an end time.');
+  if (out && A.sound) { let done; const wait = new Promise(k => done = k); job.got = done; await g.p.evaluate(async len => { const s = Edit.sound; await fetch('/', { method: 'POST', body: new Blob([Motion.wav(Motion.soundtrack(s.cues, len, 48000, s.music))]) }); }, n / FPS); fs.writeFileSync(out, await wait); } await g.close(); await b.close(); return { total: n, sound: A.sound }; };
 if (o.still) {
   const T = o.still.split(',').map(Number), pics = []; await Promise.all(Array.from({ length: Math.min(jobs, T.length) }, async (_, w) => { for (let i = w; i < T.length; i += jobs) { const n = Math.round(T[i] * FPS); await run(n, n + 1, u => pics[i] = Buffer.from(u.split(',')[1], 'base64'), 1); } }));
   const d = fs.mkdtempSync(path.join(work, 'still-')); pics.forEach((x, i) => fs.writeFileSync(`${d}/${String(i).padStart(3, '0')}.jpg`, x)); const cols = +(o.cols || 3); execFileSync('montage', [...T.flatMap((t, i) => ['-label', String(t), `${d}/${String(i).padStart(3, '0')}.jpg`]), '-resize', (o.width || 850) + 'x', '-tile', cols + 'x', '-geometry', '+3+3', o.sheet || path.join(work, 'sheet.jpg')]); fs.rmSync(d, { recursive: true });
 } else {
-  const a = Math.round((+o.from || 0) * FPS), z = o.to ? Math.min(total, Math.round(+o.to * FPS)) : total, parts = [], step = Math.ceil((z - a) / jobs), out = path.resolve(o.out || 'edit.mp4'); let count = 0;
+  const out = path.resolve(o.out || 'edit.mp4'), wav = out + '.wav', { total, sound } = await about(wav), a = Math.round((+o.from || 0) * FPS), z = o.to ? Math.min(total, Math.round(+o.to * FPS)) : total, parts = [], step = Math.ceil((z - a) / jobs); let count = 0;
   await Promise.all(Array.from({ length: jobs }, async (_, w) => { const s = a + w * step, e = Math.min(z, s + step); if (s >= e) return; const f = `${out}.part${w}.mp4`; parts[w] = f;
     const x = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp+bicubic,format=yuv420p', '-c:v', 'libx264', '-preset', o.preset || 'medium', '-crf', o.crf || '16', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-threads', '2', f], { stdio: ['pipe', 'inherit', 'inherit'] });
     await run(s, e, buf => { if (++count % 250 === 0) console.log(`${count} of ${z - a} frames, ${Math.round((Date.now() - t0) / 1000)} s`); return x.stdin.write(buf) ? 0 : new Promise(k => x.stdin.once('drain', k)); }); x.stdin.end(); await new Promise(k => x.on('close', k)); }));
   const list = out + '.txt'; fs.writeFileSync(list, parts.filter(Boolean).map(f => `file '${f}'`).join('\n'));
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, ...(a ? ['-ss', String(a / FPS)] : []), '-i', src, '-map', '0:v', '-map', '1:a', '-c', 'copy', ...(o.to || a ? ['-t', String((z - a) / FPS)] : []), '-movflags', '+faststart', out]); parts.forEach(f => f && fs.rmSync(f)); fs.rmSync(list); console.log(out, Math.round((Date.now() - t0) / 1000) + ' s');
+  const from = a ? ['-ss', String(a / FPS)] : [], voice = src && execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', src]).toString().trim(), top = 'alimiter=limit=0.89:level=0', mix = !sound ? null : voice ? `[1:a]volume=${sound.voice}dB[v];[2:a]volume=${sound.gain}dB[s];[v][s]amix=inputs=2:duration=first:normalize=0,${top}[a]` : `[1:a]volume=${sound.gain + 8}dB,${top}[a]`;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, ...(voice ? [...from, '-i', src] : []), ...(sound ? [...from, '-i', wav] : []), ...(mix ? ['-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000'] : ['-map', '0:v', ...(voice ? ['-map', '1:a'] : []), '-c', 'copy']), ...(o.to || a ? ['-t', String((z - a) / FPS)] : []), '-movflags', '+faststart', out]); parts.forEach(f => f && fs.rmSync(f)); fs.rmSync(list); if (sound) fs.rmSync(wav); console.log(out, Math.round((Date.now() - t0) / 1000) + ' s');
 }

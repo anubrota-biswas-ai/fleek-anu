@@ -1,9 +1,11 @@
 # Motion graphics library
 
-215 editable motion graphics in the milo.ai colours, and a saved edit style to use them in.
+246 editable motion graphics in the milo.ai colours, 16 sounds, two music beds and three saved edit styles to use them in.
 
 - **117 from the website:** pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards, 3D block scenes, data flow diagrams, headlines, tickers and buttons.
 - **16 for the customer story style:** words that sit around a speaker, plain captions, explaining graphics and transitions. See [styles/customer-story.md](styles/customer-story.md).
+- **31 for product launch videos,** in two types: [clean data](styles/clean-data-launch.md), where a speaker is cut with full-screen charts, and [Notion Style](styles/notion-style.md), told by the product's own screens. Each clip brings its own sounds.
+- **28 font pairs and graphical elements.**
 - **54 general clips:** 51 are rebuilt or adapted from a 92-second reference video (captions, name tags, headlines that pass behind a speaker, animated logos, dashboards, B-roll, a bento montage, glass scenes, device mockups, an end card). Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
 
 Open `dist/gallery.html` in a browser to preview every clip, change its text, step through it frame by frame, and copy the code or export command. **Copy for Claude** copies a line that names the clip and any words you changed, ready to paste in a chat.
@@ -118,7 +120,7 @@ All the names are in `styles/customer-story.md`, with pictures in `styles/fonts.
 
 `prep.py` finds the shots, cuts the person out for words behind them, and checks the finished file. Run it with `--help`.
 
-In Claude Code, say "edit this in the customer story style". The `edit-video` skill has the steps.
+In Claude Code, say "edit this in the customer story style", "make a launch video in Notion Style" or "use the clean data launch". The `edit-video` skill has the steps.
 
 ## Edit a finished cut
 
@@ -126,7 +128,7 @@ In Claude Code, say "edit this in the customer story style". The `edit-video` sk
 node motion/edit.mjs edit.js --src talk.mp4 --work folder --out final.mp4
 ```
 
-This lays graphics and captions over a finished 1920 × 1080, 25 fps cut. It copies the sound untouched. `--still 1.5,20,61 --sheet look.jpg` draws single frames to check first.
+This lays graphics and captions over a finished 1920 × 1080, 25 fps cut. It copies the sound untouched, unless the edit asks for more. Leave out `--src` for a video made only of graphics. `--still 1.5,20,61 --sheet look.jpg` draws single frames to check first.
 
 The edit file sets `window.Edit`:
 
@@ -134,6 +136,16 @@ The edit file sets `window.Edit`:
 - `data`: files from the work folder, given to `setup(data)`. Use it for the word timings from `transcribe.py`.
 - `mattes`: `{ file, from, to }`, grey masks for putting words behind the speaker.
 - `clean`: `{ file, from, to }`, repaired frames that replace a stretch of the source.
+
+### Sound
+
+Add `sound` to a style file to mix effects and music under the voice:
+
+```js
+sound: { effects: true, music: { bed: 'groove', stops: [[8.3, 8.95]] }, extra: [['tick', 4.2]] }
+```
+
+`effects` plays the sounds that belong to each clip. `stops` are silences before a reveal. `gain` turns it all down, for example `-3`. All the sounds are made in `src/sound.js`: listen to them in the gallery.
 
 ## Use on a web page
 
@@ -170,7 +182,7 @@ The clips move at 25 frames a second, as the reference does. The main fonts are 
 
 ## Files
 
-- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `pairs.js` (font pairs and graphical elements), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
+- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `pairs.js` (font pairs and graphical elements), `sound.js` (sounds and music), `launch.js` and `notion.js` (the two product launch types), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
 - `data/milo.json.gz`: the website recordings
 - `tools/`: records the website again
 - `gallery.src.html`: the gallery page
