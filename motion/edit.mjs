@@ -2,14 +2,14 @@
 // Lay an edit (graphics, captions, cut-outs) over a finished cut. The sound is copied untouched, unless the edit asks for effects or music.
 //   node motion/edit.mjs motion/edit.js --src talk.mp4 --work folder --out final.mp4
 //   add --still 1.5,20,61 --sheet look.jpg   to check single frames instead
-//   --from 40 --to 60    only that stretch     --crf 16   picture quality (lower is better)     --jobs 4
+//   --fps 50 for smoother motion, without --src     --from 40 --to 60    only that stretch     --crf 16   picture quality (lower is better)     --jobs 4
 //   leave out --src for a video made only of graphics. It lasts as long as the last part.
 // The work folder holds what the edit names: words.json, cut-out masks (grey video) and repaired stretches.
 import fs from 'fs'; import path from 'path'; import http from 'http'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module'; import { kit } from './build.mjs';
 const A = process.argv.slice(2), o = {}; let file; for (let i = 0; i < A.length; i++) A[i].startsWith('--') ? o[A[i].slice(2)] = A[++i] : file = A[i];
 if (!file) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 8).join('\n')); process.exit(1); }
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire('/')('playwright'); }
-const W = 1920, H = 1080, FPS = 25, N = W * H, work = path.resolve(o.work || '.'), code = fs.readFileSync(file, 'utf8'), src = o.src && path.resolve(o.src);
+const W = 1920, H = 1080, FPS = +(o.fps || 25), N = W * H, work = path.resolve(o.work || '.'), code = fs.readFileSync(file, 'utf8'), src = o.src && path.resolve(o.src);
 const read = f => JSON.parse(fs.readFileSync(path.join(work, f), 'utf8'));
 const frames = () => Math.round(+execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', src]).toString().trim());
 /** Frames of a video in order, one buffer at a time. */
@@ -22,11 +22,11 @@ const reader = (f, first, fmt, bytes) => {
 const page = async (b, job) => {
   let body = null; const srv = http.createServer((q, r) => { if (q.method === 'POST') { const L = []; q.on('data', d => L.push(d)); q.on('end', () => { r.end('ok'); job.got(Buffer.concat(L)); }); } else if (q.url.startsWith('/f')) { r.setHeader('content-type', 'application/octet-stream'); r.end(job.frame); } else if (q.url.startsWith('/m')) r.end(job.matte); else { r.setHeader('content-type', 'text/html'); r.end('<!doctype html><meta charset="utf-8"><body></body>'); } });
   await new Promise(k => srv.listen(0, '127.0.0.1', k)); const p = await b.newPage(); p.on('pageerror', e => { console.error('page:', e.message); }); await p.goto(`http://127.0.0.1:${srv.address().port}/`);
-  await p.addScriptTag({ content: kit() }); await p.addScriptTag({ content: code });
+  await p.addScriptTag({ content: `window.__fps = ${FPS};` + kit() }); await p.addScriptTag({ content: code });
   const need = await p.evaluate(() => ({ data: Edit.data || {}, mattes: Edit.mattes || [], clean: Edit.clean || [] })), D = {}; for (const k in need.data) D[k] = /\.json$/.test(need.data[k]) ? read(need.data[k]) : 'data:image/png;base64,' + fs.readFileSync(path.join(work, need.data[k])).toString('base64');
   await p.evaluate(async D => { await Motion.ready(); for (const k in D) if (typeof D[k] === 'string') { const i = new Image(); i.src = D[k]; await i.decode(); D[k] = i; } if (Edit.setup) Edit.setup(D); const mk = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; return c; }; const B = mk(), S = mk(), O = mk(), b = B.getContext('2d'), s = S.getContext('2d'), c = O.getContext('2d', { willReadFrequently: true });
     window.__draw = async (n, hasMatte, jpg) => { const raw = new Uint8ClampedArray(await (await fetch('/f' + n)).arrayBuffer()); b.putImageData(new ImageData(raw, 1920, 1080), 0, 0); if (hasMatte) { const m = new Uint8Array(await (await fetch('/m' + n)).arrayBuffer()), q = new Uint8ClampedArray(raw); for (let i = 0, j = 3; i < m.length; i++, j += 4) q[j] = m[i]; s.putImageData(new ImageData(q, 1920, 1080), 0, 0); }
-      c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(B, 0, 0); c.setTransform(1.5, 0, 0, 1.5, 0, 0); c.save(); Edit.draw(c, n / 25 + 1e-4, { bg: B, cut: hasMatte ? S : null, env: { s: 1.5, layer: 'all', stage: false, back: true, front: true, dur: 9 } }); c.restore();
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(B, 0, 0); c.setTransform(1.5, 0, 0, 1.5, 0, 0); c.save(); Edit.draw(c, n / __fps + 1e-4, { bg: B, cut: hasMatte ? S : null, env: { s: 1.5, layer: 'all', stage: false, back: true, front: true, dur: 9 } }); c.restore();
       if (jpg) return O.toDataURL('image/jpeg', .9); // send back only the rows that changed, as runs of [first row, rows]
       const o = c.getImageData(0, 0, 1920, 1080).data, P = new Uint32Array(raw.buffer), Q = new Uint32Array(o.buffer), runs = []; for (let y = 0; y < 1080; y++) { let d = false; for (let i = y * 1920, e = i + 1920; i < e; i++) if (P[i] !== Q[i]) { d = true; break; } if (!d) continue; const l = runs.at(-1); if (l && l[0] + l[1] === y) l[1]++; else runs.push([y, 1]); }
       await fetch('/', { method: 'POST', body: new Blob([new Uint32Array([runs.length, ...runs.flat()]), ...runs.map(([y, h]) => o.subarray(y * 7680, (y + h) * 7680))]) }); }; }, D);
