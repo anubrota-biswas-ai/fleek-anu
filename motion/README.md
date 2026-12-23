@@ -1,6 +1,6 @@
 # Motion graphics library
 
-187 editable motion graphics in the milo.ai colours, and a saved edit style to use them in.
+215 editable motion graphics in the milo.ai colours, and a saved edit style to use them in.
 
 - **117 from the website:** pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards, 3D block scenes, data flow diagrams, headlines, tickers and buttons.
 - **16 for the customer story style:** words that sit around a speaker, plain captions, explaining graphics and transitions. See [styles/customer-story.md](styles/customer-story.md).
@@ -98,6 +98,8 @@ This writes word timings for `--words` and a subtitle file. Run it with `--help`
 
 ```js
 window.Edit = Motion.story({
+  font: 'editorial', // one of 12 font pairs
+  mark: 'scribble',  // one of 16 graphical elements, or a list
   shots: [
     ['words', 0, 3, { layout: 'split', left: 'The first', right: 'thing', front: 'I ASKED MILO' }],
     ['name', 16, 20, { name: 'Maya Chen', role: 'Head of Operations', org: 'Acme' }],
@@ -105,6 +107,14 @@ window.Edit = Motion.story({
   ]
 });
 ```
+
+`looks.mjs` draws the font pairs or the elements side by side, on a frame of your own video if you give it one:
+
+```bash
+node motion/looks.mjs fonts --image frame.jpg --words "and it shows|EVERY DAY." --out fonts.jpg
+```
+
+All the names are in `styles/customer-story.md`, with pictures in `styles/fonts.jpg` and `styles/elements.jpg`.
 
 `prep.py` finds the shots, cuts the person out for words behind them, and checks the finished file. Run it with `--help`.
 
@@ -156,16 +166,17 @@ The company names, figures, people and the pictures are samples. Every logo and 
 - **Measured from the video:** timing, frame positions, headline and caption positions. At rest, headline text and frame corners sit within about 2 px at 1280×720. Captions sit within about 4 px. Fast-moving frames can differ by more.
 - **Redrawn to resemble it:** the 3D glass objects, bank cards, hands, photos, people and app screens. These are drawings, not the original renders.
 
-The clips move at 25 frames a second, as the reference does. Fonts are DM Sans and DM Mono under the SIL Open Font License (`fonts/OFL-*.txt`).
+The clips move at 25 frames a second, as the reference does. The main fonts are DM Sans and DM Mono. The font pairs use 21 more, in `fonts/pairs/`. All are under the SIL Open Font License, and each licence is beside its fonts.
 
 ## Files
 
-- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
+- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `pairs.js` (font pairs and graphical elements), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
 - `data/milo.json.gz`: the website recordings
 - `tools/`: records the website again
 - `gallery.src.html`: the gallery page
 - `build.mjs`: rebuilds `dist/` after any change
 - `render.mjs`: the exporter
 - `edit.mjs`: lays an edit over a finished cut
+- `looks.mjs`: pictures of the font and element choices
 - `prep.py`: finds shots, cuts people out, checks the result
 - `styles/`: saved edit styles

@@ -67,7 +67,7 @@
     if (t < 0) return;
     const tk = typeof line === 'string' ? parse(line) : line, y = o.y || 594, mode = o.mode || 'rise', st = o.stagger ?? .12;
     const full = tk.map(k => k.s).join(' ');
-    const S = Object.assign({}, CAP, { size: o.size || CAP.size }), W0 = tw(c, full, S) + tk.filter(k => k.brace).length * 90;
+    const S = Object.assign({}, CAP, { size: o.size || CAP.size }, o.type), W0 = tw(c, full, S) + tk.filter(k => k.brace).length * 90;
     if (W0 > 1130) S.size *= 1130 / W0;
     const q = S.size / 65, sp = tw(c, 'a b', S) - tw(c, 'ab', S) + S.ls * S.size;
     const mono = Object.assign({}, S, { font: T.mono, weight: 500, ls: -.018, size: S.size * .985 }), br = { size: S.size, weight: 500, font: T.mono };
@@ -132,7 +132,7 @@
   const tagLeft = t => curve(TAG.L, t * 25) - Math.max(0, t - .93) * 3.6; // it never fully stops: 3.6 px a second
   M.nameTag = (c, t, p, env, hold) => {
     const k = t * 25, out = (t - hold) * 25; if (t < 0 || out >= 4) return;
-    const N = { size: 42, weight: 400, ls: -.0205 }, Ro = { size: 23.5, weight: 400, ls: -.0105 };
+    const P = p.type && p.type.key ? p.type : null, of = (o, z) => ({ size: z, font: o.font, weight: o.weight, style: o.style, ls: Math.max(-.03, Math.min(.03, o.ls)) }), N = P ? of(P.key, 42 * Math.min(1.25, P.key.scale)) : { size: 42, weight: 400, ls: -.0205 }, Ro = P ? of(P.cap || P.lead, 23.5 * (P.cap || P.lead).scale ** .5) : { size: 23.5, weight: 400, ls: -.0105 };
     const need = Math.max(tw(c, p.name, N), tw(c, p.role + (p.org ? ', ' + p.org : ''), Ro)) + 62, grow = Math.max(0, need - 443.5);
     const drift = tagLeft(t) - curve(TAG.L, k);
     let L = curve(TAG.L, k) + drift, R = curve(TAG.R, k) + drift + grow * inv(k, 2, 14), Tp = curve(TAG.T, k), B = curve(TAG.B, k);

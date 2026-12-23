@@ -3,6 +3,10 @@
  * Draw a few frames first:  node motion/edit.mjs my-edit.js --src cut.mp4 --work folder --still 1.5,4,9 --sheet look.jpg
  */
 window.Edit = Motion.story({
+  // The two choices to ask about first. All the names are in customer-story.md.
+  font: 'milo',   // a font pair
+  mark: 'frame',  // a graphical element, a list of them, or 'none'. One shot can have its own: ['words', 0, 3, { ..., mark: 'circle' }]
+  names: [],      // names that keep their capital letter when a font pair turns capitals into ordinary words
   // pictures in the work folder, for logos
   images: { /* acme: 'acme.png' */ },
   // from: python3 motion/prep.py cutout cut.mp4 0-3 ...

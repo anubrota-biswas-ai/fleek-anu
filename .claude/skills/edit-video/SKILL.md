@@ -1,9 +1,32 @@
 ---
 name: edit-video
-description: Edit a finished talking-head cut with captions, motion graphics and transitions in a saved style. Use when someone shares a video and asks to edit it, polish it, or caption it, names a style ("customer story style", "testimonial style", "the same style as last time", "words around the person"), or asks which edit styles, transitions or graphics are available.
+description: Edit a finished talking-head cut with captions, motion graphics and transitions in a saved style. Always asks which style, font pair, graphical elements and parts the person wants before editing. Use when someone shares a video and asks to edit it, polish it, or add graphics, names a style ("customer story style", "testimonial style", "the same style as last time", "words around the person"), or asks which edit styles, fonts, elements, transitions or graphics are available.
 ---
 
 # Edit a video in a saved style
+
+## 1. Ask first, every time
+
+Do not write or render any part of the edit until the person has answered. This holds even when they named a style or pasted a request with choices in it: put what they named first as the suggested answer, and confirm the rest. Looking at the footage and transcribing it can start while you wait.
+
+**Show pictures first.** Send these before the questions, because names alone mean little:
+
+- `motion/styles/fonts.jpg` (12 font pairs) and `motion/styles/elements.jpg` (16 graphical elements).
+- Better, once you have the video, draw them on a frame of it with words it really says:
+  `node motion/looks.mjs fonts --image frame.jpg --words "small words|KEY PHRASE" --out folder/fonts.jpg`, and the same with `elements`.
+
+**Then ask all four together**, with the question tool if there is one. It holds four answers per question, so offer the four that suit this footage best, and say in the question that any other name in the picture is fine too.
+
+1. **Style.** Customer story, captions only, or match a reference video they share.
+2. **Fonts.** Four pairs that differ clearly from each other, never four similar ones. Say in a few words how each feels.
+3. **Graphical elements.** More than one can be chosen. Start with those listed under "Goes with" for the likely fonts, and offer "none".
+4. **What to include.** More than one can be chosen: words around the person, motion graphics that explain, a name card, small captions.
+
+In the same message ask for anything missing that you cannot work out: the spelling of names, logo files, and a clean export if there is text burnt into the picture.
+
+If they answer "you choose", choose, and say what you chose and why in one line. Repeat the choices back in one line before you start.
+
+## 2. Edit
 
 Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its parts and its rules, and a starter file (`.js`).
 
@@ -11,26 +34,32 @@ Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its 
 | --- | --- | --- |
 | Customer story | A testimonial: one person talking, some cutaways, an end card | `motion/styles/customer-story.md` |
 
-Read the whole guide before planning. If the person names no style, use Customer story for a testimonial and say so. If they ask for one part by name ("the pixel wipe", "the messy spreadsheet"), use that part.
-
-The person also has a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files.
-
-## Steps
+Read the whole guide before planning. The person may also have a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files.
 
 1. **Look.** `python3 motion/prep.py shots cut.mp4 --work folder` lists the cuts and makes a picture of every shot. The cut must be 1920 × 1080 at 25 frames a second.
-2. **Listen.** `python3 motion/transcribe.py cut.mp4 --language en --names "Milo, ..." --out folder/talk`, then save the corrected words as `folder/words.json`. Ask about names you are unsure of.
+2. **Listen.** Get the words and their times with the `caption-video` skill, and save them as `folder/words.json`.
 3. **Plan.** Go through the transcript shot by shot and pick one treatment for each line. Strong claims get big words. Lines that describe a process get a graphic. Everything else is a small caption, and reactions get nothing.
 4. **Cut out.** `python3 motion/prep.py cutout cut.mp4 0-3 20-25.6 --work folder` for the shots that have words behind the person. Paste the printed `mattes` and `head`. A mask must not cross a cut.
-5. **Write.** Copy `motion/styles/customer-story.js` and fill it in.
-6. **Check stills.** `node motion/edit.mjs my-edit.js --src cut.mp4 --work folder --still 1.5,4,9 --sheet look.jpg`. Draw the start, middle and end of every part, and look at them all. Check for letters lost behind the head, words on white clothes, and two things on screen at once.
-7. **Render.** The same command with `--out final.mp4`. Allow about three seconds of work for each second of video. To change one stretch, render it with `--from` and `--to`, starting on a keyframe, and join it.
+5. **Write.** Copy `motion/styles/customer-story.js`, set `font` and `mark` to the chosen names, and fill it in.
+6. **Check stills.** `node motion/edit.mjs my-edit.js --src cut.mp4 --work folder --still 1.5,4,9 --sheet look.jpg`. Draw the start, middle and end of every part, and look at them all. Check for letters lost behind the head, words on white clothes, lines that touch, and two things on screen at once.
+7. **Render.** The same command with `--out final.mp4`. Allow about three seconds of work for each second of video.
 8. **Check the file.** `python3 motion/prep.py check cut.mp4 final.mp4`.
 9. **Hand over** the final file, a smaller copy, the subtitles, and a list of names and logos to confirm. Say that nobody has listened to it if that is so.
+
+## 3. Changes after review
+
+- Do exactly what each note says, at the time it names. Do not restyle the parts they did not mention.
+- Do not ask the four questions again. Ask only if a note can be read two ways.
+- Compare the new version with the last one, and tell them which stretches changed. Everything else should be the same frames.
+- To change one stretch, render it with `--from` and `--to`, starting on a keyframe, and join it.
+- If a note is a general preference ("no captions over a laugh"), add it to the rules in the style guide.
 
 ## Keep private
 
 This repository is public. Never commit a customer's footage, transcript, name, logo or edit file. Keep them in `motion/out/`, which git ignores, and give them to the person.
 
-## Add a style
+## Add to the choices
 
-Put new parts in `motion/src/`, a guide and a starter in `motion/styles/`, and a row in the table above. Then run `node motion/build.mjs`.
+- A new style: use the `match-video-style` skill.
+- A new font pair or element: `motion/src/pairs.js`, then `node motion/build.mjs`, and redraw both pictures with `motion/looks.mjs`.
+- A new graphic: use the `add-motion-graphic` skill.

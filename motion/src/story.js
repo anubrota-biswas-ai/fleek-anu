@@ -3,7 +3,8 @@
  * A whole edit for a talking-head testimonial: words that sit around the person, plain small captions between
  * them, and graphics that explain what is being said. Every part takes its own words, names, pictures and cues.
  *
- *   Motion.story({ images, mattes, clean, captions, shots })  returns the edit for motion/edit.mjs
+ *   Motion.story({ font, mark, images, mattes, clean, captions, shots })  returns the edit for motion/edit.mjs
+ *   font: a pair from src/pairs.js. mark: an element from src/pairs.js, a list of them, or 'none'.
  *   shots: [['words', 0, 2.98, {...}], ['ask', 5, 8.5, {...}], ...]   [part, start, end, settings], in seconds
  *
  * Inside a part, d is seconds since the part began. Cues are given the same way.
@@ -49,28 +50,36 @@
   const stack = (L, x, w, small, big) => split(L).map((s, i) => { const B = /^\*.*\*$/.test(s); return line(false, s.replace(/\*/g, ''), x + (B ? 0 : 4), 236, B ? big : small, { w, stack: i }); });
   const linesOf = (p, head) => p.layout ? LAYOUTS[p.layout](p, p.head || head).filter(Boolean) : [...(p.behind || []).map(l => line(true, ...l)), ...(p.front || []).map(l => line(false, ...l))];
 
+  /** Which font each line uses, from the pair chosen for the edit. Big lines use the big font, the rest the small one. */
+  const isKey = (l, L) => { const F = L.filter(m => !m.back); return F.length ? !l.back && l.size >= .75 * Math.max(...F.map(m => m.size)) : l.size === Math.max(...L.map(m => m.size)); };
+  const dress = (L, pair, names) => { const P = M.pair(pair), keys = L.map(l => isKey(l, L)); L.forEach((l, n) => { l.key = keys[n]; const o = l.type = P.key ? l.key ? P.key : P.lead : null; if (o) { l.size *= o.scale; l.words.forEach((w, i) => { w.say = w.s; w.s = M.recase(w.s, o.text, !i && !n, names); }); } }); return L; };
+  const typeOf = (l, size) => { const o = l.type; return o ? { size, weight: o.weight, ls: o.ls, font: o.font, style: o.style } : { size, weight: l.back ? 500 : 450, ls: -.045 }; };
+
   /** cut: the person cut out (a picture, or a function that draws them). Without it the words lie over the shot. */
   const words = (c, t, B, X) => {
-    if (t < B.a || t >= B.b) return; const cut = X.cut, env = X.env || {}, big = B.lines.some(l => !l.back && l.size > 100 && l.y > 540), q = M.curve(M.GLOW, (t - B.a) * 25 + 2) * (1 - inv(t, B.b - .12, B.b)), wash = c => { c.fillStyle = lin(c, 0, 330, 0, 720, [[0, 'rgba(20,52,190,0)'], [.34, `rgba(24,58,200,${.34 * q})`], [.72, `rgba(22,48,186,${.74 * q})`], [1, `rgba(16,34,150,${.86 * q})`]]); c.fillRect(0, 330, 1280, 390); };
+    if (t < B.a || t >= B.b) return; const cut = X.cut, env = X.env || {}, big = B.lines.some(l => !l.back && l.size > 72 && l.y > 540), marks = M.marks(B.mark), key = B.lines.filter(l => l.key).at(-1), room = l => l === key ? M.markRoom(marks) : 0, q = M.curve(M.GLOW, (t - B.a) * 25 + 2) * (1 - inv(t, B.b - .12, B.b)), wash = c => { c.fillStyle = lin(c, 0, 330, 0, 720, [[0, 'rgba(20,52,190,0)'], [.34, `rgba(24,58,200,${.34 * q})`], [.72, `rgba(22,48,186,${.74 * q})`], [1, `rgba(16,34,150,${.86 * q})`]]); c.fillRect(0, 330, 1280, 390); };
     const back = env.back !== false, front = env.front !== false, both = back && front;
     if (back) { if (cut) { c.fillStyle = `rgba(6,16,52,${.34 * q})`; c.fillRect(0, 0, 1280, 720); c.fillStyle = lin(c, 0, 0, 560, 0, [[0, `rgba(6,16,52,${.5 * q})`], [.4, `rgba(6,16,52,${.42 * q})`], [1, 'rgba(6,16,52,0)']]); c.fillRect(0, 0, 560, 720); } else { c.fillStyle = `rgba(6,16,52,${.36 * q})`; c.fillRect(0, 0, 1280, 720); } }
-    const box = [], fits = l => { const st = { size: l.size, weight: l.back ? 500 : 450, ls: -.045 }, W = tw(c, l.words.map(w => w.s).join(' '), st); return W > l.w ? l.size * l.w / W : l.size; }; B.lines.forEach(l => { const st = { size: Math.min(...B.lines.filter(m => m === l || (m.back && l.back && m.y === l.y)).map(fits)), weight: l.back ? 500 : 450, ls: -.045 }; l.st = st; if (l.stack) { const u = B.lines[B.lines.indexOf(l) - 1]; l.y = u.y + st.size * .74 + 26; } let x = l.x; l.words.forEach((w, i) => { w.x = x; w.w = tw(c, w.s, st); x += tw(c, w.s + ' ', st); if (l.t) w.t = l.t[i]; box.push([w.t, w.x, w.x + w.w, l.y - st.size * .8, l.y + st.size * .24]); }); }); box.sort((p, q) => p[0] - q[0]);
+    const box = [], fits = l => { const st = typeOf(l, l.size), W = tw(c, l.words.map(w => w.s).join(' '), st); const max = l.w - 2 * room(l); return W > max ? l.size * max / W : l.size; }; const ink = l => { const s = l.words.map(w => w.s).join(' '); tw(c, s, l.st); const m = c.measureText(s); return [m.actualBoundingBoxAscent, Math.max(0, m.actualBoundingBoxDescent)]; };
+    // with another font or element: keep tails inside the picture and lift the line above clear of the key phrase
+    if (key && !key.back && !B.placed && key.stack == null && (key.type || marks.some(k => k !== 'frame'))) { B.placed = true; const [above, below] = M.markPad(marks), i = B.lines.indexOf(key), u = B.lines[i - 1]; key.st = typeOf(key, fits(key)); const z = key.st.size / 200, [up, drop] = ink(key); key.y = Math.min(key.y, 712 - drop - below * z); if (u && !u.back) { u.st = typeOf(u, fits(u)); u.y = Math.min(u.y, key.y - up - above * z - ink(u)[1] - 14); } }
+    B.lines.forEach(l => { const st = typeOf(l, Math.min(...B.lines.filter(m => m === l || (m.back && l.back && m.y === l.y)).map(fits))); l.st = st; if (l.stack) { const u = B.lines[B.lines.indexOf(l) - 1], [above, below] = M.markPad(marks); l.y = u.y + (l.type ? ink(l)[0] + (u.key ? ink(u)[1] : 0) : st.size * .74) + 26 + (l === key ? above * st.size / 158 : 0) + (u === key ? below * u.st.size / 158 : 0); } let x = l.x + room(l); l.words.forEach((w, i) => { w.x = x; w.w = tw(c, w.s, st); x += tw(c, w.s + ' ', st); if (l.t) w.t = l.t[i]; box.push([w.t, w.x, w.x + w.w, l.y - st.size * .8, l.y + st.size * .24]); }); }); box.sort((p, q) => p[0] - q[0]);
     // the frame opens to hold each word as it lands
     let G = null; box.forEach(([T, x0, x1, y0, y1]) => { const k = grow(t - T + .04, .34), P = [x0 - 22, x1 + 22, y0, y1]; if (!G) { const m = (P[0] + P[1]) / 2; G = [lerp(m, P[0], .7 + .3 * k), lerp(m, P[1], .7 + .3 * k), P[2], P[3]]; } else G = [lerp(G[0], Math.min(G[0], P[0]), k), lerp(G[1], Math.max(G[1], P[1]), k), lerp(G[2], Math.min(G[2], P[2]), k), lerp(G[3], Math.max(G[3], P[3]), k)]; });
-    const lines = () => M.guides(c, { L: G[0], R: G[1], T: G[2], B: G[3] }, { alpha: .72 * q, dot: 7 }), n = box.length, all = B.lines.flatMap(l => l.words);
+    const lines = () => marks.includes('frame') && M.guides(c, { L: G[0], R: G[1], T: G[2], B: G[3] }, { alpha: .72 * q, dot: 7 }), n = box.length, all = B.lines.flatMap(l => l.words);
     const put = back => { c.save(); c.shadowColor = 'rgba(4,12,40,.42)'; c.shadowBlur = 20; c.shadowOffsetY = 3; B.lines.filter(l => l.back === back).forEach(l => l.words.forEach(w => { const d = t - w.t; if (d < 0) return; const k = all.indexOf(w), end = l.to || B.b - .012 * (n - 1 - k), o = inv(t, end - .11, end); if (o >= 1) return; c.save(); c.globalAlpha *= 1 - o; text(c, w.s, w.x, l.y + Math.min(64, l.size * .42) * settle(d) + 22 * o * o, Object.assign({ color: d < .08 ? SKY : '#fff' }, l.st)); c.restore(); })); c.restore(); };
     if (back) { if (B.under) PARTS[B.under[0]].draw(c, t - B.under[1], Object.assign({ at: B.under[1], alpha: q }, B.under[2]), X); lines(); put(true); }
-    if (cut && both) typeof cut === 'function' ? cut() : c.drawImage(cut, 0, 0, 1280, 720); if (front) { if (big) wash(c); put(false); }
+    if (cut && both) typeof cut === 'function' ? cut() : c.drawImage(cut, 0, 0, 1280, 720); if (front) { if (big) wash(c); const draw = under => { c.save(); c.globalAlpha *= 1 - inv(t, B.b - .14, B.b - .02); M.drawMarks(c, t, marks, key, under, key && key.type ? key.type.scale : 1); c.restore(); }; draw(true); put(false); draw(false); }
   };
 
   /* ================= plain small captions ================= */
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   /** Time each word of a line from the transcript, reading on from word k. */
-  const timed = (L, W, k, end) => { L.forEach(w => { const n = norm(w.s.split(/[ _]/)[0]); w.t = null; if (!w.skip) for (let i = k; i < W.length && W[i].start < end; i++) if (norm(W[i].text) === n || (n === 'on' && norm(W[i].text) === 'ontrade')) { w.t = W[i].start; w.e = W[i].end; k = i + 1; break; } }); L.forEach((w, i) => { if (w.t == null) { const q = L.slice(i).find(z => z.t != null), p = i ? L[i - 1].t : 0; w.t = q ? Math.min(q.t, (p || q.t) + .14) : p + .14; w.e = w.t + .2; w.miss = 1; } }); return k; };
+  const timed = (L, W, k, end) => { L.forEach(w => { const n = norm((w.say || w.s).split(/[ _]/)[0]); w.t = null; if (!w.skip) for (let i = k; i < W.length && W[i].start < end; i++) if (norm(W[i].text) === n || (n === 'on' && norm(W[i].text) === 'ontrade')) { w.t = W[i].start; w.e = W[i].end; k = i + 1; break; } }); L.forEach((w, i) => { if (w.t == null) { const q = L.slice(i).find(z => z.t != null), p = i ? L[i - 1].t : 0; w.t = q ? Math.min(q.t, (p || q.t) + .14) : p + .14; w.e = w.t + .2; w.miss = 1; } }); return k; };
   const fade = (c, t, CAP, lite) => { const near = CAP.find(l => t >= l.a - .3 && t < l.b + .2); if (!near || lite) return; const prev = CAP.some(l => Math.abs(l.b - near.a) < .5), next = CAP.some(l => Math.abs(l.a - near.b) < .5), q = Math.min(prev ? 1 : inv(t, near.a - .3, near.a), next ? 1 : 1 - inv(t, near.b, near.b + .2)); c.fillStyle = lin(c, 0, 400, 0, 720, [[0, 'rgba(4,12,34,0)'], [.45, `rgba(4,12,34,${.46 * q})`], [1, `rgba(4,12,34,${.8 * q})`]]); c.fillRect(0, 400, 1280, 320); };
-  const caption = (c, t, CAP, lite) => {
+  const caption = (c, t, CAP, lite, pair) => {
     const l = CAP.find(l => t >= l.a && t < l.b); if (!l) return; const T = M.theme, keep = [T.text, T.accent]; T.text = lite ? K.ink : '#fff'; T.accent = lite ? K.blue : SKY; c.save(); if (!lite) { c.shadowColor = 'rgba(4,12,34,.55)'; c.shadowBlur = 14; c.shadowOffsetY = 2; }
-    M.caption(c, l.words.map(w => ({ s: w.s, brace: w.brace })), t - l.a, { size: 54, y: lite ? 648 : 620, mode: 'rise', times: l.words.map(w => w.t - l.a) }); c.restore(); T.text = keep[0]; T.accent = keep[1];
+    const P = M.pair(pair), o = P.cap || P.lead; M.caption(c, l.words.map(w => ({ s: w.s, brace: w.brace })), t - l.a, { size: 54 * (o ? P.cap ? o.scale : 1 : 1), type: o && { font: o.font, weight: o.weight, style: o.style, ls: P.cap ? o.ls : -.005 }, y: lite ? 648 : 620, mode: 'rise', times: l.words.map(w => w.t - l.a) }); c.restore(); T.text = keep[0]; T.accent = keep[1];
   };
   const tokens = l => l.trim().split(/\s+/).map(r => ({ s: r.replace(/[{}~]/g, '').replace(/_/g, ' '), brace: /\{/.test(r), skip: /~/.test(r) }));
 
@@ -153,7 +162,7 @@
     show(c, s, 0, 200, () => at(c, h[0], h[1], () => { for (let i = 0; i < 2; i++) { const q = (t * .7 + i * .5) % 1, z = 104 + 64 * q; c.strokeStyle = rgba('#ffffff', .5 * (1 - q)); c.lineWidth = 2; c.strokeRect(-z / 2, -z / 2, z, z); } card(c, -54, -54, 108, 108); M.appIcon(c, -36, -36, 72, .16); }), 20); c.restore(); };
 
   /** The name card from the reference, on a soft navy fade. */
-  const name = (c, d, p, X) => { const to = p.to ?? 4.04; if (d < 0 || d >= to) return; const q = grow(d, .4) * (1 - inv(d, to - .2, to)); c.fillStyle = lin(c, 0, 400, 0, 720, [[0, 'rgba(4,12,34,0)'], [1, `rgba(4,12,34,${.6 * q})`]]); c.fillRect(0, 400, 1280, 320); M.nameTag(c, d, p, Object.assign({}, X.env, { stage: true }), to - .2); };
+  const name = (c, d, p, X) => { const to = p.to ?? 4.04; if (d < 0 || d >= to) return; const q = grow(d, .4) * (1 - inv(d, to - .2, to)); c.fillStyle = lin(c, 0, 400, 0, 720, [[0, 'rgba(4,12,34,0)'], [1, `rgba(4,12,34,${.6 * q})`]]); c.fillRect(0, 400, 1280, 320); M.nameTag(c, d, Object.assign({ type: M.pair(X.font) }, p), Object.assign({}, X.env, { stage: true }), to - .2); };
 
   /* ================= transitions ================= */
   /** Bars of colour cross the frame; the cut is hidden in the middle. d = 0 is the cut. */
@@ -170,8 +179,8 @@
 
   /** Turn a plain list of shots into an edit. */
   M.story = spec => {
-    const cap = spec.captions || {}, shots = spec.shots.map(([kind, a, z, p]) => { if (!PARTS[kind]) throw new Error('No part called "' + kind + '"'); return { kind, a, z, p: Object.assign({ at: a }, z == null ? {} : { to: z - a }, p), part: PARTS[kind] }; });
-    const W = shots.filter(s => s.kind === 'words').map(s => Object.assign(s, { a: s.a, b: s.z, lines: linesOf(s.p, spec.head || [606, 846]), under: s.p.under })), G = shots.filter(s => s.kind !== 'words').sort((p, q) => p.part.z - q.part.z);
+    const cap = spec.captions || {}, shots = (spec.shots || []).map(([kind, a, z, p]) => { if (!PARTS[kind]) throw new Error('No part called "' + kind + '"'); return { kind, a, z, p: Object.assign({ at: a }, z == null ? {} : { to: z - a }, p), part: PARTS[kind] }; });
+    const W = shots.filter(s => s.kind === 'words').map(s => Object.assign(s, { a: s.a, b: s.z, lines: dress(linesOf(s.p, s.p.head || spec.head || [606, 846]), s.p.font || spec.font, spec.names), under: s.p.under, mark: s.p.mark ?? spec.mark })), G = shots.filter(s => s.kind !== 'words').sort((p, q) => p.part.z - q.part.z);
     const near = k => shots.filter(s => s.part[k]).map(s => s.part[k](s.a, s.z, s.p)), quiet = near('quiet').concat(cap.quiet || []), light = near('light').concat(cap.light || []), images = {}; let CAP = [];
     const isLight = t => light.some(q => t >= q[0] && t < q[1]);
     return {
@@ -183,8 +192,8 @@
         CAP.forEach((l, i) => { const n = CAP[i + 1], B = W.find(b => b.b > l.a + .05); l.b = Math.min(l.z + .6, n ? n.a : 1e9, B && B.a > l.a ? B.a : 1e9); });
       },
       draw(c, t, X) {
-        X = Object.assign({ images }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
-        fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); G.filter(g => g.part.z < 6).forEach(run); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite); G.filter(g => g.part.z === 6).forEach(run);
+        X = Object.assign({ images, font: spec.font }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
+        fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); G.filter(g => g.part.z < 6).forEach(run); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite, spec.font); G.filter(g => g.part.z === 6).forEach(run);
       }
     };
   };
@@ -194,15 +203,25 @@
   const scene = (c, env, x) => { M.stageScene(c, env, 0); M.speaker(c, env, x, .96, 0); };
   const pace = (L, p) => { let i = 0; L.forEach(l => l.words.forEach(w => { w.t = .12 + i++ * p.pace; })); return L; };
   const wordClip = (id, title, props, dur, note, details, shot = 1) => M.define({ id, name: title, group: where, overlay: true, dur, poster: .8, props, note, details, draw(c, t, p, env) {
-    if (env.back) M.stageScene(c, env, 0); const L = pace(linesOf(Object.assign({}, p, { layout: p.place, left: p.leftWords, right: p.rightWords, top: p.topWords }), p.place === 'split' ? [500, 772] : p.place === 'right' ? [500, 800] : [560, 846]), p), person = shot && (() => M.speaker(c, env, p.place === 'split' ? 636 : p.place === 'right' ? 520 : 900, .96, 0));
+    if (env.back) M.stageScene(c, env, 0); const L = pace(dress(linesOf(Object.assign({}, p, { layout: p.place, left: p.leftWords, right: p.rightWords, top: p.topWords }), p.place === 'split' ? [500, 772] : p.place === 'right' ? [500, 800] : [560, 846]), p.font), p), person = shot && (() => M.speaker(c, env, p.place === 'split' ? 636 : p.place === 'right' ? 520 : 900, .96, 0));
     const behind = L.some(l => l.back); if (person && !behind && env.back) M.speaker(c, Object.assign({}, env, { front: true }), p.place === 'right' ? 520 : 900, .96, 0);
-    words(c, t, { a: 0, b: env.dur, lines: L }, { env, cut: behind ? person || (() => {}) : null });
+    words(c, t, { a: 0, b: env.dur, lines: L, mark: p.mark }, { env, cut: behind ? person || (() => {}) : null });
   } });
   wordClip('story-around', 'Words around the person', { place: 'split', leftWords: 'this is', rightWords: 'how we', front: 'SAVE TIME', pace: .3 }, 2.8, 'The first line sits level with the head, split left and right. The key phrase lands in capitals across the chest.', ['Two layers: use Behind and In front with a cut-out', 'Each word flashes blue for two frames', 'Lines open to hold each word']);
   wordClip('story-low', 'Key phrase low', { place: 'low', small: 'and it shows', front: 'EVERY DAY.', pace: .3 }, 2.4, 'A small lead-in and one big phrase in the lower third. Use it when the head is large in the frame.', ['No cut-out needed']);
   wordClip('story-beside', 'Words beside the person', { place: 'beside', lines: 'More than a|*CHAT*|it is the tool|the whole team opens.', pace: .2 }, 3.4, 'A stack in the empty side of the shot. Put stars round the big line.', ['No cut-out needed', 'Each line shrinks to fit']);
   wordClip('story-right', 'Words on the right', { place: 'right', lines: 'how many|*hours*|we get back,', pace: .2 }, 2.6, 'The same stack for a shot with space on the right. Good for a quick run of three.', ['No cut-out needed']);
   wordClip('story-over', 'Words over a cutaway', { place: 'over', topWords: 'The whole team', front: 'ASKS MILO.', pace: .24 }, 2.8, 'For a shot with no speaker: two lines straight over the picture, dimmed so they read.', ['No cut-out needed'], 0);
+  /** A font pair and an element at work: big words round a person, then a small caption.
+   *  p: { font, mark, leftWords, rightWords, front, text }. person() draws them cut out. head = [left, right] edge of their head. */
+  M.storyLook = (c, t, p, env, person, head) => {
+    const T = 2.9, L = pace(dress(linesOf({ layout: 'split', left: p.leftWords, right: p.rightWords, front: p.front }, head), p.font, p.names), { pace: .22 });
+    if (t < T) { words(c, t, { a: 0, b: T, lines: L, mark: p.mark }, { env, cut: person }); return; } person(); if (!env.front) return;
+    const w = tokens(p.text).map((w, i) => Object.assign(w, { t: T + .1 + i * .22 })), C = [{ words: w, a: T, b: env.dur }]; fade(c, t, C); caption(c, t, C, false, p.font);
+  };
+  M.storyClip = (id, title, group, props, note, details) => M.define({ id, name: title, group, overlay: true, dur: 4.4, poster: .42, props: Object.assign({ leftWords: 'this is', rightWords: 'how we', front: 'SAVE TIME', text: 'every {single} day' }, props), note, details, draw(c, t, p, env) {
+    if (env.back) M.stageScene(c, env, 0); M.storyLook(c, t, p, env, () => M.speaker(c, env, 636, .96, 0), [500, 772]);
+  } });
   M.define({ id: 'story-caption', name: 'Plain small captions', group: where, overlay: true, dur: 3, poster: .7, props: { text: 'so now we can|see {everything}', pace: .26, light: false }, note: 'Small words with no box, for everything between the big moments. Curly braces open round one key word.', details: ['Two to five words at a time', 'Turns dark on a pale graphic'], draw(c, t, p, env) {
     if (p.light && env.stage) M.miloBack(c, t + 1, 'sky', 7); else scene(c, env, 860); if (!env.front) return; let i = 0; const L = split(p.text).map(l => ({ words: tokens(l).map(w => Object.assign(w, { t: .12 + i++ * p.pace })) })); L.forEach((l, k) => { l.a = l.words[0].t - .03; l.b = L[k + 1] ? L[k + 1].words[0].t - .03 : env.dur - .1; }); fade(c, t, L, p.light); caption(c, t, L, p.light);
   } });

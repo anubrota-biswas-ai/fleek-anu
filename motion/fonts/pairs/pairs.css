@@ -1,0 +1,22 @@
+/* Fonts for the pairs in src/pairs.js, all under the SIL Open Font License. Each licence is in licences/. */
+@font-face { font-family: "Instrument Serif"; src: url("pairs/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Instrument Sans"; src: url("pairs/instrument-sans.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Bodoni Moda"; src: url("pairs/bodoni-moda.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Jost"; src: url("pairs/jost.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Anton"; src: url("pairs/anton.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("pairs/newsreader.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Space Grotesk"; src: url("pairs/space-grotesk.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "IBM Plex Mono"; src: url("pairs/ibm-plex-mono.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Jersey 10"; src: url("pairs/jersey-10.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Archivo Black"; src: url("pairs/archivo-black.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Caveat"; src: url("pairs/caveat.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Unbounded"; src: url("pairs/unbounded.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Outfit"; src: url("pairs/outfit.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Shrikhand"; src: url("pairs/shrikhand.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Josefin Sans"; src: url("pairs/josefin-sans.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Pinyon Script"; src: url("pairs/pinyon-script.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Cormorant Garamond"; src: url("pairs/cormorant-garamond.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Baloo 2"; src: url("pairs/baloo-2.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Quicksand"; src: url("pairs/quicksand.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Pirata One"; src: url("pairs/pirata-one.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Archivo Narrow"; src: url("pairs/archivo-narrow.woff2") format("woff2"); font-weight: 600; font-style: normal; }
