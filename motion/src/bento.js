@@ -21,6 +21,9 @@
     marks = marks || MARK.map(d => new Path2D(d)); c.save(); c.translate(x, y); c.scale(s / 40, s / 40); c.translate(-.55, 1.7);
     marks.forEach((q, i) => { c.fillStyle = i > 4 && cols[1] || cols[0]; c.fill(q); }); c.restore();
   };
+  /** The drawn lettering, letter by letter: [{ path, x, w }], in units where the whole word is 89.68 wide. */
+  let bits = null;
+  M.brandPieces = () => { if (bits) return bits; const L = WORD.split(/(?=M)/).map(d => { const X = []; let x = 0; d.replace(/([MLHVCZ])([^MLHVCZ]*)/g, (_, k, v) => { const n = (v.match(/-?\d*\.?\d+/g) || []).map(Number); if (k === 'H') X.push(n[0]); else if (k !== 'V') n.forEach((q, i) => { if (i % 2 === 0) X.push(q); }); }); return { d, a: Math.min(...X), b: Math.max(...X) }; }).sort((p, q) => p.a - q.a), G = []; L.forEach(l => { const g = G.at(-1); if (g && l.a < g.b - .3) { g.d += l.d; g.b = Math.max(g.b, l.b); } else G.push({ ...l }); }); return bits = G.map(g => ({ path: new Path2D(g.d), x: g.a - 47.32, w: g.b - g.a })); };
   /** The app icon: the white mark on the violet square. */
   M.appIcon = (c, x, y, s, r = .22) => { fillRR(c, x, y, s, s, s * r, lin(c, x, y, x + s * .7, y + s, [[0, '#a9b6ff'], [.45, '#6a4cf2'], [1, '#c39bff']])); M.mark(c, x + s * .2, y + s * .2, s * .6); };
   /** Brand names are written as text, except "milo.ai", which uses the real drawn lettering. */

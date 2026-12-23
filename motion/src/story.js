@@ -177,7 +177,7 @@
 
   /** Any other clip from the library. p: { id, props }. Clips made to sit over a shot go round the person if there is a mask. */
   const library = (c, d, p, X) => {
-    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to, shot: X.bg }), img = {}, own = 'type' in L.props && typeof X.font === 'string' ? { type: X.font } : {}; Object.entries(p.pictures || {}).forEach(([k, n]) => { img[k] = X.images[n]; }); const draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, own, p.props, img), Object.assign({}, env, o)); c.restore(); };
+    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to, shot: X.bg }), img = {}, own = Object.assign('type' in L.props && typeof X.font === 'string' ? { type: X.font } : {}, 'tint' in L.props && X.tint ? { tint: X.tint } : {}); Object.entries(p.pictures || {}).forEach(([k, n]) => { img[k] = Array.isArray(n) ? n.map(q => X.images[q]) : X.images[n]; }); const draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, own, p.props, img), Object.assign({}, env, o)); c.restore(); };
     if (!L.overlay) draw({ stage: true }); else if (X.cut) { draw({ layer: 'back', front: false }); c.drawImage(X.cut, 0, 0, 1280, 720); draw({ layer: 'front', back: false }); } else draw({});
   };
 
@@ -205,7 +205,7 @@
         CAP.forEach((l, i) => { const n = CAP[i + 1], B = W.find(b => b.b > l.a + .05); l.b = Math.min(l.z + .6, n ? n.a : 1e9, B && B.a > l.a ? B.a : 1e9); });
       },
       draw(c, t, X) {
-        X = Object.assign({ images, font: spec.font }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'punch' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
+        X = Object.assign({ images, font: spec.font, tint: spec.tint }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'punch' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
         const zoom = G.find(g => g.kind === 'punch' && t > g.a + PUNCH[0] && t < g.a + PUNCH[1]), graphics = () => G.filter(g => g.part.z < 6).forEach(run); if (zoom) M.punch(c, t - zoom.a, zoom.p, () => { c.drawImage(X.bg, 0, 0, 1280, 720); graphics(); });
         fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); if (!zoom) graphics(); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite, spec.font); G.filter(g => g.part.z === 6).forEach(run);
       }

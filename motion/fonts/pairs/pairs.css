@@ -1,5 +1,6 @@
 /* Fonts for the pairs in src/pairs.js, all under the SIL Open Font License. Each licence is in licences/. */
 @font-face { font-family: "Instrument Serif"; src: url("pairs/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Motion Serif"; src: url("pairs/instrument-serif-upright.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Instrument Sans"; src: url("pairs/instrument-sans.woff2") format("woff2"); font-weight: 500; font-style: normal; }
 @font-face { font-family: "Bodoni Moda"; src: url("pairs/bodoni-moda.woff2") format("woff2"); font-weight: 600; font-style: normal; }
 @font-face { font-family: "Jost"; src: url("pairs/jost.woff2") format("woff2"); font-weight: 400; font-style: normal; }

@@ -20,7 +20,8 @@ description: Study a reference video and rebuild its captions, motion graphics a
 - Ask whose colours and fonts to use. If it is for milo.ai, use the Milo colours and ask for a font pair from `motion/styles/fonts.jpg`.
 - Make new sounds and music in `motion/src/sound.js`. Never lift audio from the reference.
 - Build each part with the `add-motion-graphic` skill.
-- Put a frame of yours next to the same frame of the reference and compare. Fix what differs, then look again.
+- Put a frame of yours next to the same frame of the reference and compare. Fix what differs, then look again. For a whole clip, make a sheet with six moments of the reference on the top row and yours under them at the same times. It shows wrong timing at once.
+- Measure the loudness of your music in low, middle and high bands beside the reference, second by second. A bed that is too heavy or too dull hides the small sounds.
 
 ## Save it as a style
 

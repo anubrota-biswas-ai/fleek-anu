@@ -13,7 +13,7 @@ Search the clips first, with the search box in the gallery or by looking for a l
 
 ## Add a clip
 
-1. Pick the file: `text.js` captions and labels, `broll.js` cutaways, `scenes.js` full scenes, `milo.js` Milo screens, `story.js` parts of the customer story style, `pairs.js` fonts and elements, `launch.js` and `notion.js` the two product launch types, `sound.js` sounds and music.
+1. Pick the file: `text.js` captions and labels, `broll.js` cutaways, `scenes.js` full scenes, `milo.js` Milo screens, `story.js` parts of the customer story style, `pairs.js` fonts and elements, `launch.js`, `notion.js` and `pletor.js` the three product launch types, `sound.js` sounds and music.
 2. Write it with `M.define({ id, name, group, dur, poster, props, note, details, overlay, draw(c, t, p, env) })`.
    - Draw in a 1280 × 720 space. `t` is seconds.
    - Draw the same picture for the same `t`, with no `Date` and no `Math.random`. Exports draw frames out of order.
