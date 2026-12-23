@@ -194,7 +194,7 @@
   const scene = (c, env, x) => { M.stageScene(c, env, 0); M.speaker(c, env, x, .96, 0); };
   const pace = (L, p) => { let i = 0; L.forEach(l => l.words.forEach(w => { w.t = .12 + i++ * p.pace; })); return L; };
   const wordClip = (id, title, props, dur, note, details, shot = 1) => M.define({ id, name: title, group: where, overlay: true, dur, poster: .8, props, note, details, draw(c, t, p, env) {
-    if (env.back) M.stageScene(c, env, 0); const L = pace(linesOf(Object.assign({}, p, { layout: p.place, left: p.leftWords, right: p.rightWords }), p.place === 'split' ? [500, 772] : p.place === 'right' ? [500, 800] : [560, 846]), p), person = shot && (() => M.speaker(c, env, p.place === 'split' ? 636 : p.place === 'right' ? 520 : 900, .96, 0));
+    if (env.back) M.stageScene(c, env, 0); const L = pace(linesOf(Object.assign({}, p, { layout: p.place, left: p.leftWords, right: p.rightWords, top: p.topWords }), p.place === 'split' ? [500, 772] : p.place === 'right' ? [500, 800] : [560, 846]), p), person = shot && (() => M.speaker(c, env, p.place === 'split' ? 636 : p.place === 'right' ? 520 : 900, .96, 0));
     const behind = L.some(l => l.back); if (person && !behind && env.back) M.speaker(c, Object.assign({}, env, { front: true }), p.place === 'right' ? 520 : 900, .96, 0);
     words(c, t, { a: 0, b: env.dur, lines: L }, { env, cut: behind ? person || (() => {}) : null });
   } });
@@ -202,7 +202,7 @@
   wordClip('story-low', 'Key phrase low', { place: 'low', small: 'and it shows', front: 'EVERY DAY.', pace: .3 }, 2.4, 'A small lead-in and one big phrase in the lower third. Use it when the head is large in the frame.', ['No cut-out needed']);
   wordClip('story-beside', 'Words beside the person', { place: 'beside', lines: 'More than a|*CHAT*|it is the tool|the whole team opens.', pace: .2 }, 3.4, 'A stack in the empty side of the shot. Put stars round the big line.', ['No cut-out needed', 'Each line shrinks to fit']);
   wordClip('story-right', 'Words on the right', { place: 'right', lines: 'how many|*hours*|we get back,', pace: .2 }, 2.6, 'The same stack for a shot with space on the right. Good for a quick run of three.', ['No cut-out needed']);
-  wordClip('story-over', 'Words over a cutaway', { place: 'over', top: 'The whole team', front: 'ASKS MILO.', pace: .24 }, 2.8, 'For a shot with no speaker: two lines straight over the picture, dimmed so they read.', ['No cut-out needed'], 0);
+  wordClip('story-over', 'Words over a cutaway', { place: 'over', topWords: 'The whole team', front: 'ASKS MILO.', pace: .24 }, 2.8, 'For a shot with no speaker: two lines straight over the picture, dimmed so they read.', ['No cut-out needed'], 0);
   M.define({ id: 'story-caption', name: 'Plain small captions', group: where, overlay: true, dur: 3, poster: .7, props: { text: 'so now we can|see {everything}', pace: .26, light: false }, note: 'Small words with no box, for everything between the big moments. Curly braces open round one key word.', details: ['Two to five words at a time', 'Turns dark on a pale graphic'], draw(c, t, p, env) {
     if (p.light && env.stage) M.miloBack(c, t + 1, 'sky', 7); else scene(c, env, 860); if (!env.front) return; let i = 0; const L = split(p.text).map(l => ({ words: tokens(l).map(w => Object.assign(w, { t: .12 + i++ * p.pace })) })); L.forEach((l, k) => { l.a = l.words[0].t - .03; l.b = L[k + 1] ? L[k + 1].words[0].t - .03 : env.dur - .1; }); fade(c, t, L, p.light); caption(c, t, L, p.light);
   } });
