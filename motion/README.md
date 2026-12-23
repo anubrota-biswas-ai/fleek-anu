@@ -1,8 +1,9 @@
 # Motion graphics library
 
-171 editable motion graphics in the milo.ai colours.
+187 editable motion graphics in the milo.ai colours, and a saved edit style to use them in.
 
 - **117 from the website:** pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards, 3D block scenes, data flow diagrams, headlines, tickers and buttons.
+- **16 for the customer story style:** words that sit around a speaker, plain captions, explaining graphics and transitions. See [styles/customer-story.md](styles/customer-story.md).
 - **54 general clips:** 51 are rebuilt or adapted from a 92-second reference video (captions, name tags, headlines that pass behind a speaker, animated logos, dashboards, B-roll, a bento montage, glass scenes, device mockups, an end card). Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
 
 Open `dist/gallery.html` in a browser to preview every clip, change its text, step through it frame by frame, and copy the code or export command.
@@ -91,6 +92,24 @@ python3 motion/transcribe.py talk.mp4 --language en --names "Milo" --out talk
 
 This writes word timings for `--words` and a subtitle file. Run it with `--help` for the options. Check names by hand.
 
+## Edit in a saved style
+
+`styles/` holds a guide and a starter file for each style. The starter is a list of parts with times:
+
+```js
+window.Edit = Motion.story({
+  shots: [
+    ['words', 0, 3, { layout: 'split', left: 'The first', right: 'thing', front: 'I ASKED MILO' }],
+    ['name', 16, 20, { name: 'Maya Chen', role: 'Head of Operations', org: 'Acme' }],
+    ['wipe', 46]
+  ]
+});
+```
+
+`prep.py` finds the shots, cuts the person out for words behind them, and checks the finished file. Run it with `--help`.
+
+In Claude Code, say "edit this in the customer story style". The `edit-video` skill has the steps.
+
 ## Edit a finished cut
 
 ```bash
@@ -141,10 +160,12 @@ The clips move at 25 frames a second, as the reference does. Fonts are DM Sans a
 
 ## Files
 
-- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
+- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
 - `data/milo.json.gz`: the website recordings
 - `tools/`: records the website again
 - `gallery.src.html`: the gallery page
 - `build.mjs`: rebuilds `dist/` after any change
 - `render.mjs`: the exporter
 - `edit.mjs`: lays an edit over a finished cut
+- `prep.py`: finds shots, cuts people out, checks the result
+- `styles/`: saved edit styles
