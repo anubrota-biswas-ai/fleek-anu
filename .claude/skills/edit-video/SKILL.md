@@ -13,6 +13,8 @@ Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its 
 
 Read the whole guide before planning. If the person names no style, use Customer story for a testimonial and say so. If they ask for one part by name ("the pixel wipe", "the messy spreadsheet"), use that part.
 
+The person also has a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files.
+
 ## Steps
 
 1. **Look.** `python3 motion/prep.py shots cut.mp4 --work folder` lists the cuts and makes a picture of every shot. The cut must be 1920 × 1080 at 25 frames a second.
