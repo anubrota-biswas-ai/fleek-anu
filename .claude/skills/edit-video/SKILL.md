@@ -34,7 +34,11 @@ Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its 
 | --- | --- | --- |
 | Customer story | A testimonial: one person talking, some cutaways, an end card | `motion/styles/customer-story.md` |
 
-Read the whole guide before planning. The person may also have a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files.
+Read the whole guide before planning.
+
+The person may paste a line copied from the library page, such as: Use “Messy spreadsheet” (story-sheet) from the motion graphics library. The id in brackets is the clip. Use the part with the same name in the style guide if there is one, otherwise the `clip` part. Ask for the time if they left it out.
+
+The person may also have a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files.
 
 1. **Look.** `python3 motion/prep.py shots cut.mp4 --work folder` lists the cuts and makes a picture of every shot. The cut must be 1920 × 1080 at 25 frames a second.
 2. **Listen.** Get the words and their times with the `caption-video` skill, and save them as `folder/words.json`.

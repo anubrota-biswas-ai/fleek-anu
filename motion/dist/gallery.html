@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Motion graphics library</title>
-<meta name="claude:search" content="A library of 215 editable motion graphics for milo.ai videos, in the Milo colours of navy, blue, cyan and violet. 117 come from the website: pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards with a magnifier, 3D block scenes, data flow diagrams, headlines, tickers and buttons. 54 are general: captions, name tags, headlines behind a speaker, logo reveals, B-roll, a bento montage, glass scenes and device mockups. Pick a clip, change its text, scrub it frame by frame and copy the code or export command.">
+<meta name="claude:search" content="A library of 215 editable motion graphics for milo.ai videos, in the Milo colours of navy, blue, cyan and violet. 117 come from the website: pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards with a magnifier, 3D block scenes, data flow diagrams, headlines, tickers and buttons. 54 are general: captions, name tags, headlines behind a speaker, logo reveals, B-roll, a bento montage, glass scenes and device mockups. Pick a clip, change its text, scrub it frame by frame, and copy a line that tells Claude to use it in a video, or the code or export command.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081126);--ink:light-dark(#0b1a2e,#e9f0fb);--soft:light-dark(#4d5c70,#9fb0c8);--line:light-dark(#dbe3ee,#22304c);--deep:#06142e;--deep2:#10244a;--sky:#5ccfff;--link:light-dark(#1f55dd,#7cc4ff)}
@@ -29,12 +29,13 @@ h2{font-size:25px;line-height:1.12;font-weight:500;letter-spacing:-.025em;margin
 .fields input:not([type=checkbox]):not([type=color]):not([type=file]){height:44px;border-radius:8px;border:1px solid #36548c;background:#0a1c3f;color:#fff;padding:0 12px;width:100%}
 .fields input[type=color]{height:44px;width:100%;border-radius:8px;border:1px solid #36548c;background:#0a1c3f;padding:4px}
 .fields input[type=file]{font-size:14px;min-height:44px;padding-top:8px}.fields .chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--sky)}
-#reset{margin-top:12px}
+#reset{margin-top:12px}.info .main{background:var(--sky);color:#06142e;border-color:var(--sky);font-weight:600}.info .main:hover{background:#8fdeff}#ask{margin:8px 0 18px;font-size:14px;line-height:1.45;color:#a9bcd8;overflow-wrap:anywhere}
+.grab{min-height:44px;padding:0;border:0;background:none;color:var(--link);font-size:15px;font-weight:500;cursor:pointer}.grab:hover{text-decoration:underline}
 main{padding-block:34px 70px}
 .find{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px}.find input{height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:transparent;flex:0 1 320px}.find span{color:var(--soft)}
 main h3{font-size:21px;font-weight:500;letter-spacing:-.02em;margin:30px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px 16px}
-.card{display:block;border:0;background:none;padding:0;text-align:left;cursor:pointer}.card canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#13203c}
+.card{display:block;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer}.card canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#13203c}
 .card b{display:block;font-weight:500;line-height:1.25;margin-top:8px}.card span{color:var(--soft);font-size:14px}.card[aria-pressed=true] canvas{outline:3px solid var(--link);outline-offset:3px}
 .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px;margin-top:52px;border-top:1px solid var(--line);padding-top:34px}.use p{color:var(--soft);margin:0 0 12px;max-width:62ch}
 pre{overflow-x:auto;background:#06142e;color:#d8e8ff;padding:16px;border-radius:8px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
@@ -44,14 +45,14 @@ pre{overflow-x:auto;background:#06142e;color:#d8e8ff;padding:16px;border-radius:
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.jump a:hover{border-color:var(--link);color:var(--link)}section[id]{scroll-margin-top:12px}
 </style></head><body>
 <header class="top"><div class="w">
-<div class="head"><h1>Motion graphics library</h1><p id="count">Pick a clip, change the words, copy it out.</p></div>
+<div class="head"><h1>Motion graphics library</h1><p id="count">Pick a clip, change the words, then copy it for Claude.</p></div>
 <div class="stage"><div>
 <div class="screen" id="screen"><canvas id="cv" width="1280" height="720" role="img" aria-label="Clip preview"></canvas></div>
 <div class="bar"><button id="play">Pause</button><button id="back" aria-label="Back one frame">−1</button><button id="fwd" aria-label="Forward one frame">+1</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the clip"><span id="time"></span></div>
 <div class="bar"><select id="speed" aria-label="Speed"><option value="1">Full speed</option><option value=".5">Half speed</option><option value=".2">One fifth speed</option></select>
 <select id="stagesel" aria-label="Background"><option value="room">On sample footage</option><option value="clear">Transparent</option></select>
 <select id="layer" aria-label="Layer"><option value="all">All layers</option><option value="back">Behind the speaker</option><option value="front">In front of the speaker</option></select></div>
-</div><section class="info" aria-live="polite"><h2 id="name"></h2><p id="note"></p><ul id="details"></ul><div class="fields" id="fields"></div><button class="copy" id="reset">Reset the text</button></section></div>
+</div><section class="info" aria-live="polite"><h2 id="name"></h2><p id="note"></p><ul id="details"></ul><button class="copy main" id="copyask">Copy for Claude</button><p id="ask" aria-live="off"></p><div class="fields" id="fields"></div><button class="copy" id="reset">Reset the text</button></section></div>
 </div></header>
 <main class="w">
 <div class="find"><input id="q" type="search" placeholder="Find a clip" aria-label="Find a clip"><span id="found"></span></div>
@@ -2169,16 +2170,23 @@ pre{overflow-x:auto;background:#06142e;color:#d8e8ff;padding:16px;border-radius:
   /** The last shot dips to black, then the end card in the footage fades up untouched. d = 0 is the cut. */
   const end = (c, d) => { const a = d < 0 ? inv(d, -.48, -.04) : 1 - ease(clamp((d - .08) / .72)); if (a > 0) { c.fillStyle = `rgba(0,0,0,${a})`; c.fillRect(0, 0, 1280, 720); } };
 
+  /** Any other clip from the library. p: { id, props }. Clips made to sit over a shot go round the person if there is a mask. */
+  const library = (c, d, p, X) => {
+    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to }), draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, p.props), Object.assign({}, env, o)); c.restore(); };
+    if (!L.overlay) draw({ stage: true }); else if (X.cut) { draw({ layer: 'back', front: false }); c.drawImage(X.cut, 0, 0, 1280, 720); draw({ layer: 'front', back: false }); } else draw({});
+  };
+
   /** z: drawing order. quiet: no small captions here. light: small captions turn dark, for a pale background. */
   const PARTS = {
     ask: { draw: ask, z: 2, quiet: (a, z) => [a, z] }, sheet: { draw: sheet, z: 2 }, flow: { draw: flow, z: 2, light: (a, z) => [a, z - .04] }, trends: { draw: trends, z: 2 }, forecast: { draw: forecast, z: 2 },
     tasks: { draw: tasks, z: 2, quiet: (a, z, p) => [a, a + taskEnd(p) + .05] }, crm: { draw: crm, z: 2 }, panel: { draw: panel, z: 2, light: (a, z) => [a + .26, z - .36] }, hub: { draw: hub, z: 2 },
+    clip: { draw: library, z: 2, quiet: (a, z, p) => M.byId[p.id].overlay ? [0, 0] : [a, z] },
     name: { draw: name, z: 2, quiet: (a, z) => [a, z] }, wipe: { draw: wipe, z: 3 }, end: { draw: end, z: 6 }, words: { z: 1 }
   };
 
   /** Turn a plain list of shots into an edit. */
   M.story = spec => {
-    const cap = spec.captions || {}, shots = (spec.shots || []).map(([kind, a, z, p]) => { if (!PARTS[kind]) throw new Error('No part called "' + kind + '"'); return { kind, a, z, p: Object.assign({ at: a }, z == null ? {} : { to: z - a }, p), part: PARTS[kind] }; });
+    const cap = spec.captions || {}, shots = (spec.shots || []).map(([kind, a, z, p]) => { if (!PARTS[kind]) throw new Error('No part called "' + kind + '"'); if (kind === 'clip' && !M.byId[p.id]) throw new Error('No clip called "' + p.id + '"'); return { kind, a, z, p: Object.assign({ at: a }, z == null ? {} : { to: z - a }, p), part: PARTS[kind] }; });
     const W = shots.filter(s => s.kind === 'words').map(s => Object.assign(s, { a: s.a, b: s.z, lines: dress(linesOf(s.p, s.p.head || spec.head || [606, 846]), s.p.font || spec.font, spec.names), under: s.p.under, mark: s.p.mark ?? spec.mark })), G = shots.filter(s => s.kind !== 'words').sort((p, q) => p.part.z - q.part.z);
     const near = k => shots.filter(s => s.part[k]).map(s => s.part[k](s.a, s.z, s.p)), quiet = near('quiet').concat(cap.quiet || []), light = near('light').concat(cap.light || []), images = {}; let CAP = [];
     const isLight = t => light.some(q => t >= q[0] && t < q[1]);
@@ -2370,7 +2378,11 @@ const label=k=>(def().rec&&/^image\d/.test(k)?'Picture '+k.slice(5):def().rec&&/
 let cur='pixel-lens',P={},player=null;const pics={};
 const def=()=>M.byId[cur],full=()=>({...P,...(pics[cur]||{})}),changed=()=>Object.fromEntries(Object.entries(P).filter(([k,v])=>v!==def().props[k]));
 const q1=s=>"'"+s.replace(/'/g,"'\\''")+"'";
-function code(){const c=changed(),j=JSON.stringify(c),has=Object.keys(c).length;
+/** What to paste in a chat with Claude. The id in brackets says exactly which clip is meant. */
+function ask(id,c={},files=[]){const d=M.byId[id];if(d.group==='Font pairs')return`Use the ${d.name} in the video.`;if(d.group==='Graphical elements')return`Use the graphical element “${d.name}” in the video.`;
+ const say=Object.entries(c).map(([k,v])=>label(k).replace(/ \(.*\)|, (split|separated).*/,'')+': '+(v===true?'yes':v===false?'no':v)).concat(files.map(k=>label(k)+': my own file, attached'));
+ return`Use “${d.name}” (${id}) from the motion graphics library.${say.length?' Changes: '+say.join('; ')+'.':''} Put it at this time in the video: `}
+function code(){$('ask').textContent=ask(cur,changed(),Object.keys(pics[cur]||{}));const c=changed(),j=JSON.stringify(c),has=Object.keys(c).length;
  $('cmd').textContent=`node motion/render.mjs ${cur}`+(has?` --props ${q1(j)}`:'')+(Object.keys(pics[cur]||{}).length?Object.keys(pics[cur]).map(k=>` --image ${k}=your-file.png`).join(''):'');
  $('code').textContent=`<canvas id="clip" width="1920" height="1080"></canvas>\n<script src="motion-kit.js"><\/script>\n<script>\n  Motion.ready().then(() =>\n    Motion.play(document.getElementById('clip'), '${cur}', ${has?JSON.stringify(c,null,2).replace(/\n/g,'\n    '):'{}'}));\n<\/script>`}
 function show(t){const d=def().dur;$('scrub').value=Math.round(t/d*1000);$('time').textContent=`${t.toFixed(2)} s, frame ${Math.floor(t*25+1e-6)}`}
@@ -2390,14 +2402,16 @@ const step=n=>{player.pause();player.seek((Math.floor(player.time*25+1e-6)+n)/25
 $('scrub').oninput=e=>{player.pause();player.seek(e.target.value/1000*def().dur);playing()};
 $('speed').onchange=()=>player.set({},{speed:+$('speed').value});$('stagesel').onchange=$('layer').onchange=()=>player.set({},stage());
 $('reset').onclick=()=>{delete pics[cur];open(cur)};
-const copy=(b,s)=>$(b).onclick=async()=>{const w=$(b).textContent;try{await navigator.clipboard.writeText($(s).textContent);$(b).textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($(s));getSelection().removeAllRanges();getSelection().addRange(r);$(b).textContent='Selected, press copy'}setTimeout(()=>$(b).textContent=w,1600)};copy('copycmd','cmd');copy('copycode','code');
+const copy=(b,s)=>$(b).onclick=async()=>{const w=$(b).textContent;try{await navigator.clipboard.writeText($(s).textContent);$(b).textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($(s));getSelection().removeAllRanges();getSelection().addRange(r);$(b).textContent='Selected, press copy'}setTimeout(()=>$(b).textContent=w,1600)};copy('copycmd','cmd');copy('copycode','code');copy('copyask','ask');
 const order=['Customer story style','Font pairs','Graphical elements','Milo pixels','Milo chats','Milo dashboards','Milo scenes','Milo diagrams','Milo elements','Captions','Frames and labels','Headlines','Animated logos','Dashboards','B-roll shots','Data','Bento montage','Bento tiles','Scenes','Devices','Outro'];
 for(const g of order){const s=document.createElement('section'),h=document.createElement('h3'),d=document.createElement('div');h.textContent=g;s.id='g-'+g.toLowerCase().replace(/ /g,'-');$('jump').append(Object.assign(document.createElement('a'),{href:'#'+s.id,textContent:g,onclick(e){e.preventDefault();s.scrollIntoView({behavior:still?'auto':'smooth'})}}));d.className='grid';
- for(const c of M.clips.filter(c=>c.group===g)){const b=document.createElement('button'),v=document.createElement('canvas'),n=document.createElement('b'),m=document.createElement('span');b.className='card';b.id='card-'+c.id;b.dataset.id=c.id;b.setAttribute('aria-pressed','false');v.width=480;v.height=270;n.textContent=c.name;m.textContent=c.dur+' s';b.append(v,n,m);d.append(b);
+ for(const c of M.clips.filter(c=>c.group===g)){const b=document.createElement('button'),v=document.createElement('canvas'),n=document.createElement('b'),m=document.createElement('span');b.className='card';b.id='card-'+c.id;b.dataset.id=c.id;b.setAttribute('aria-pressed','false');v.width=480;v.height=270;n.textContent=c.name;m.textContent=c.dur+' s';b.append(v,n,m);
+ const w=document.createElement('div'),y=document.createElement('button');w.className='item';y.className='grab';y.textContent='Copy for Claude';y.setAttribute('aria-label',`Copy ${c.name} for Claude`);w.append(b,y);d.append(w);
+ y.onclick=async()=>{try{await navigator.clipboard.writeText(ask(c.id));y.textContent='Copied'}catch{b.onclick();$('copyask').click()}setTimeout(()=>y.textContent='Copy for Claude',1600)};
  b.onclick=()=>{try{history.replaceState(null,'','#'+c.id)}catch{}open(c.id);scrollTo({top:0,behavior:still?'auto':'smooth'})};let h1=null;const go=()=>{if(!still&&!h1)h1=M.play(v,c.id,{},{})},stop=()=>{if(h1){h1.destroy();h1=null;M.render(v,c.id,c.dur*c.poster,{},{stage:true})}};
  b.onpointerenter=e=>{if(e.pointerType==='mouse')go()};b.onpointerleave=stop;b.onfocus=()=>{if(b.matches(':focus-visible'))go()};b.onblur=stop}
  s.append(h,d);$('groups').append(s)}
-const find=()=>{const q=$('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#groups section').forEach(s=>{let a=0;s.querySelectorAll('.card').forEach(b=>{const c=M.byId[b.dataset.id],hit=!q||(c.name+' '+c.note+' '+c.group+' '+c.id).toLowerCase().includes(q);b.hidden=!hit;a+=hit});s.hidden=!a;n+=a});$('found').textContent=n?`${n} clip${n===1?'':'s'}`:'No clip matches that. Try a shorter word.'};$('q').oninput=find;find();
+const find=()=>{const q=$('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#groups section').forEach(s=>{let a=0;s.querySelectorAll('.card').forEach(b=>{const c=M.byId[b.dataset.id],hit=!q||(c.name+' '+c.note+' '+c.group+' '+c.id).toLowerCase().includes(q);b.parentNode.hidden=!hit;a+=hit});s.hidden=!a;n+=a});$('found').textContent=n?`${n} clip${n===1?'':'s'}`:'No clip matches that. Try a shorter word.'};$('q').oninput=find;find();
 M.ready().then(()=>{const start=d=>{const id=location.hash.slice(1);if(d&&d.q){$('q').value=d.q;find()}open(d&&M.byId[d.cur]?d.cur:M.byId[id]?id:'pixel-lens',d&&d.P,d&&d.t)};const hot=window.claude&&window.claude.hot;
  hot&&hot.snapshot&&hot.snapshot(()=>({cur,P,t:player?player.time:0,q:$('q').value}));if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
  addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(M.byId[id]&&id!==cur)open(id)});

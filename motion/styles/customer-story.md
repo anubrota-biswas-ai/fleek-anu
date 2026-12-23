@@ -78,6 +78,8 @@ Place a line by hand with `behind: [[words, x, y, size, options]]` and `front: [
 | Side panel story | `panel` | A falling chart, automatic steps, the recovery | `draw`, `dip`, `back`, in `steps` |
 | What Milo knows | `hub` | Cards joining the Milo icon | in `nodes` |
 
+Any other clip in the library works too: `['clip', 10, 14, { id: 'chat-slack', props: { ... } }]`. The id and the settings are in the gallery. Small captions stop while a full-screen clip is up. Check that the clip has time to finish: give it at least its own length.
+
 Icons: `store`, `mail`, `day`, `price`, `box`.
 
 ## Transitions

@@ -170,16 +170,23 @@
   /** The last shot dips to black, then the end card in the footage fades up untouched. d = 0 is the cut. */
   const end = (c, d) => { const a = d < 0 ? inv(d, -.48, -.04) : 1 - ease(clamp((d - .08) / .72)); if (a > 0) { c.fillStyle = `rgba(0,0,0,${a})`; c.fillRect(0, 0, 1280, 720); } };
 
+  /** Any other clip from the library. p: { id, props }. Clips made to sit over a shot go round the person if there is a mask. */
+  const library = (c, d, p, X) => {
+    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to }), draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, p.props), Object.assign({}, env, o)); c.restore(); };
+    if (!L.overlay) draw({ stage: true }); else if (X.cut) { draw({ layer: 'back', front: false }); c.drawImage(X.cut, 0, 0, 1280, 720); draw({ layer: 'front', back: false }); } else draw({});
+  };
+
   /** z: drawing order. quiet: no small captions here. light: small captions turn dark, for a pale background. */
   const PARTS = {
     ask: { draw: ask, z: 2, quiet: (a, z) => [a, z] }, sheet: { draw: sheet, z: 2 }, flow: { draw: flow, z: 2, light: (a, z) => [a, z - .04] }, trends: { draw: trends, z: 2 }, forecast: { draw: forecast, z: 2 },
     tasks: { draw: tasks, z: 2, quiet: (a, z, p) => [a, a + taskEnd(p) + .05] }, crm: { draw: crm, z: 2 }, panel: { draw: panel, z: 2, light: (a, z) => [a + .26, z - .36] }, hub: { draw: hub, z: 2 },
+    clip: { draw: library, z: 2, quiet: (a, z, p) => M.byId[p.id].overlay ? [0, 0] : [a, z] },
     name: { draw: name, z: 2, quiet: (a, z) => [a, z] }, wipe: { draw: wipe, z: 3 }, end: { draw: end, z: 6 }, words: { z: 1 }
   };
 
   /** Turn a plain list of shots into an edit. */
   M.story = spec => {
-    const cap = spec.captions || {}, shots = (spec.shots || []).map(([kind, a, z, p]) => { if (!PARTS[kind]) throw new Error('No part called "' + kind + '"'); return { kind, a, z, p: Object.assign({ at: a }, z == null ? {} : { to: z - a }, p), part: PARTS[kind] }; });
+    const cap = spec.captions || {}, shots = (spec.shots || []).map(([kind, a, z, p]) => { if (!PARTS[kind]) throw new Error('No part called "' + kind + '"'); if (kind === 'clip' && !M.byId[p.id]) throw new Error('No clip called "' + p.id + '"'); return { kind, a, z, p: Object.assign({ at: a }, z == null ? {} : { to: z - a }, p), part: PARTS[kind] }; });
     const W = shots.filter(s => s.kind === 'words').map(s => Object.assign(s, { a: s.a, b: s.z, lines: dress(linesOf(s.p, s.p.head || spec.head || [606, 846]), s.p.font || spec.font, spec.names), under: s.p.under, mark: s.p.mark ?? spec.mark })), G = shots.filter(s => s.kind !== 'words').sort((p, q) => p.part.z - q.part.z);
     const near = k => shots.filter(s => s.part[k]).map(s => s.part[k](s.a, s.z, s.p)), quiet = near('quiet').concat(cap.quiet || []), light = near('light').concat(cap.light || []), images = {}; let CAP = [];
     const isLight = t => light.some(q => t >= q[0] && t < q[1]);

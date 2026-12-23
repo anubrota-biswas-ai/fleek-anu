@@ -6,7 +6,7 @@
 - **16 for the customer story style:** words that sit around a speaker, plain captions, explaining graphics and transitions. See [styles/customer-story.md](styles/customer-story.md).
 - **54 general clips:** 51 are rebuilt or adapted from a 92-second reference video (captions, name tags, headlines that pass behind a speaker, animated logos, dashboards, B-roll, a bento montage, glass scenes, device mockups, an end card). Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
 
-Open `dist/gallery.html` in a browser to preview every clip, change its text, step through it frame by frame, and copy the code or export command.
+Open `dist/gallery.html` in a browser to preview every clip, change its text, step through it frame by frame, and copy the code or export command. **Copy for Claude** copies a line that names the clip and any words you changed, ready to paste in a chat.
 
 ## Export for a video editor
 
