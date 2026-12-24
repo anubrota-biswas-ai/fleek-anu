@@ -1,6 +1,6 @@
 ---
 name: edit-video
-description: Edit a finished talking-head cut, or make a product launch video, with captions, motion graphics, transitions and sound in a saved style. Always asks which style, font pair, graphical elements and parts the person wants before editing. Use when someone shares a video and asks to edit it, polish it, or add graphics, names a style ("customer story style", "testimonial style", "Notion Style", "Pletor", "clean data launch", "product launch video", "the same style as last time", "words around the person"), or asks which edit styles, fonts, elements, transitions or graphics are available.
+description: Edit a finished talking-head cut, or make a product launch video, with captions, motion graphics, transitions and sound in a saved style. Always asks which style, font pair, graphical elements and parts the person wants before editing. Use when someone shares a video and asks to edit it, polish it, or add graphics, names a style ("customer story style", "testimonial style", "Notion Style", "Pletor", "clean data launch", "podcast edit", "product launch video", "the same style as last time", "words around the person"), or asks which edit styles, fonts, elements, transitions or graphics are available.
 ---
 
 # Edit a video in a saved style
@@ -17,7 +17,7 @@ Do not write or render any part of the edit until the person has answered. This 
 
 **Then ask all four together**, with the question tool if there is one. It holds four answers per question, so offer the four that suit this footage best, and say in the question that any other name in the picture is fine too.
 
-1. **Style.** Customer story, clean data launch, Notion Style, Pletor, captions only, or match a reference video they share. For a product or feature launch, offer the three launch types first.
+1. **Style.** Customer story, podcast edit, clean data launch, Notion Style, Pletor, captions only, or match a reference video they share. For a product or feature launch, offer the three launch types first.
 2. **Fonts.** Four pairs that differ clearly from each other, never four similar ones. Say in a few words how each feels.
 3. **Graphical elements.** More than one can be chosen. Start with those listed under "Goes with" for the likely fonts, and offer "none".
 4. **What to include.** More than one can be chosen: words around the person, motion graphics that explain, a name card, small captions.
@@ -33,11 +33,12 @@ Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its 
 | Style | For | Guide |
 | --- | --- | --- |
 | Customer story | A testimonial: one person talking, some cutaways, an end card | `motion/styles/customer-story.md` |
+| Podcast edit | A podcast or interview cut into a short, fast video: two-size captions beside the speaker, full-screen pages, a name card in ink | `motion/styles/podcast-edit.md` |
 | Clean data launch | A product launch or results: a speaker, cut with full-screen charts, ticks and music | `motion/styles/clean-data-launch.md` |
 | Notion Style | A product or feature launch with no speaker: headlines, product screens, music and small sounds | `motion/styles/notion-style.md` |
 | Pletor | A product launch with no speaker, led by lots of pictures: colour runs through everything as it arrives, and each scene melts into the next | `motion/styles/pletor.md` |
 
-For a launch type, question 3 (graphical elements) does not apply. Ask about sound instead: effects and music, effects only, or none. For Pletor, ask about its colours as well: Milo (sky, blue, violet) or warm (gold, pink, purple). Say that the music and effects are made by the library and free to use.
+For a launch type, question 3 (graphical elements) does not apply. Ask about sound instead: effects and music, effects only, or none. For Pletor, ask about its colours as well: Milo (sky, blue, violet) or warm (gold, pink, purple). For the podcast edit, ask about colours (Milo or green) and sound in place of question 3, and check the footage against "What to film" in its guide. Say that the music and effects are made by the library and free to use.
 
 Read the whole guide before planning.
 

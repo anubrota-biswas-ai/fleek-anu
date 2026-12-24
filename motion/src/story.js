@@ -177,7 +177,7 @@
 
   /** Any other clip from the library. p: { id, props }. Clips made to sit over a shot go round the person if there is a mask. */
   const library = (c, d, p, X) => {
-    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to, shot: X.bg }), img = {}, own = Object.assign('type' in L.props && typeof X.font === 'string' ? { type: X.font } : {}, 'tint' in L.props && X.tint ? { tint: X.tint } : {}); Object.entries(p.pictures || {}).forEach(([k, n]) => { img[k] = Array.isArray(n) ? n.map(q => X.images[q]) : X.images[n]; }); const draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, own, p.props, img), Object.assign({}, env, o)); c.restore(); };
+    const L = M.byId[p.id], env = Object.assign({}, X.env, { dur: p.to, shot: X.bg, cut: X.cut }), img = {}, own = Object.assign('type' in L.props && typeof X.font === 'string' ? { type: X.font } : {}, 'tint' in L.props && X.tint ? { tint: X.tint } : {}, p.head || X.head ? (m => ({ ...('headX' in L.props ? { headX: m } : {}), ...('across' in L.props ? { across: m } : {}) }))(((p.head || X.head)[0] + (p.head || X.head)[1]) / 2) : {}); Object.entries(p.pictures || {}).forEach(([k, n]) => { img[k] = Array.isArray(n) ? n.map(q => X.images[q]) : X.images[n]; }); const draw = o => { c.save(); L.draw(c, d, Object.assign({}, L.props, own, p.props, img), Object.assign({}, env, o)); c.restore(); };
     if (!L.overlay) draw({ stage: true }); else if (X.cut) { draw({ layer: 'back', front: false }); c.drawImage(X.cut, 0, 0, 1280, 720); draw({ layer: 'front', back: false }); } else draw({});
   };
 
@@ -186,6 +186,7 @@
     ask: { draw: ask, z: 2, quiet: (a, z) => [a, z] }, sheet: { draw: sheet, z: 2 }, flow: { draw: flow, z: 2, light: (a, z) => [a, z - .04] }, trends: { draw: trends, z: 2 }, forecast: { draw: forecast, z: 2 },
     tasks: { draw: tasks, z: 2, quiet: (a, z, p) => [a, a + taskEnd(p) + .05] }, crm: { draw: crm, z: 2 }, panel: { draw: panel, z: 2, light: (a, z) => [a + .26, z - .36] }, hub: { draw: hub, z: 2 },
     clip: { draw: library, z: 2, quiet: (a, z, p) => M.byId[p.id].overlay ? [0, 0] : [a, z] },
+    talk: { draw(c, d, p, X) { M.podcast.talkAt(c, d, Object.assign({ tint: X.tint, type: typeof X.font === 'string' ? X.font : '', head: X.head }, p), Object.assign({}, X.env, { shot: X.bg, cut: X.cut, stage: true, dur: p.to }), p.blocks || [], p.to); }, z: 1, quiet: (a, z) => [a, z] }, black: { draw: c => { c.fillStyle = '#000'; c.fillRect(0, 0, 1280, 720); }, z: 7, quiet: (a, z) => [a, z] }, flash: { draw: (c, d, p, X) => M.podApply(c, X.env, 'flash', d), z: 5 }, soft: { draw: (c, d, p, X) => M.podApply(c, X.env, 'soft', d), z: 5 },
     name: { draw: name, z: 2, quiet: (a, z) => [a, z] }, wipe: { draw: wipe, z: 3 }, punch: { draw() {}, z: 0 }, end: { draw: end, z: 6 }, words: { z: 1 }
   };
 
@@ -197,17 +198,18 @@
     const isLight = t => light.some(q => t >= q[0] && t < q[1]);
     const snd = spec.sound, sound = snd && { music: snd.music, gain: snd.gain || 0, voice: snd.voice ?? 0, cues: (snd.effects === false ? [] : shots.flatMap(s => s.kind === 'clip' && s.p.sound !== false ? M.cues(s.p.id, s.p.props).filter(q => q[1] < (s.z ?? 1e9) - s.a).map(([n, t, o]) => [n, s.a + t, o]) : s.kind === 'punch' ? [['sweep', s.a - .24, { len: .3, gain: -5 }]] : [])).concat(snd.extra || []) };
     return {
-      sound, length: Math.max(0, ...shots.map(s => s.z || s.a)), data: Object.assign((cap.text || '').trim() || W.length || spec.words ? { words: spec.words || 'words.json' } : {}, spec.images), clean: spec.clean, mattes: spec.mattes, shots, get captions() { return CAP; },
+      sound, length: Math.max(0, ...shots.map(s => s.z || s.a)), data: Object.assign((cap.text || '').trim() || W.length || shots.some(q => q.kind === 'talk' && q.p.text) || spec.words ? { words: spec.words || 'words.json' } : {}, spec.images), clean: spec.clean, mattes: spec.mattes, shots, get captions() { return CAP; },
       setup(D) {
-        const T = D.words || []; Object.assign(images, D); W.forEach(b => { const L = b.lines.flatMap(l => l.words); timed(L, T, T.findIndex(w => w.start > b.a - .75), b.b); L.forEach(w => w.t = Math.max(w.t - .03, b.a)); });
+        const T = D.words || []; Object.assign(images, D); shots.filter(s => s.kind === 'talk').forEach(s => { const B = s.p.blocks = M.podcast.parse(s.p.text || ''), L = B.flatMap(M.podcast.wordsOf); if (!L.length) return; timed(L, T, Math.max(0, T.findIndex(w => w.start > s.a - .3)), s.z); L.forEach(w => { w.t = Math.max(0, w.t - .03 - s.a); }); B.forEach(b => b.a = M.podcast.wordsOf(b)[0].t); B.forEach((b, i) => b.b = B[i + 1] ? B[i + 1].a : 1e9); });
+        W.forEach(b => { const L = b.lines.flatMap(l => l.words); timed(L, T, T.findIndex(w => w.start > b.a - .75), b.b); L.forEach(w => w.t = Math.max(w.t - .03, b.a)); });
         const busy = t => quiet.some(q => t > q[0] && t < q[1]) || W.some(b => t >= b.a - .02 && t < b.b); let k = Math.max(0, T.findIndex(w => w.start > (cap.from ?? -1)));
         CAP = (cap.text || '').trim().split(/[\n|]/).filter(l => l.trim()).map(l => { const L = tokens(l); while (T[k] && busy(T[k].start)) k++; if (!T[k]) throw new Error('No speech left for the caption "' + l + '"'); k = timed(L, T, k, T[k].start + 9); const m = L.filter(w => w.brace && / /.test(w.s)); if (m.length) k += m[0].s.split(' ').length - 1; return { words: L, a: L[0].t - .03, z: Math.max(...L.map(w => w.e || 0)) }; });
         CAP.forEach((l, i) => { const n = CAP[i + 1], B = W.find(b => b.b > l.a + .05); l.b = Math.min(l.z + .6, n ? n.a : 1e9, B && B.a > l.a ? B.a : 1e9); });
       },
       draw(c, t, X) {
-        X = Object.assign({ images, font: spec.font, tint: spec.tint }, X); const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'wipe' || g.kind === 'punch' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
+        X = Object.assign({ images, font: spec.font, tint: spec.tint, head: spec.head }, X); if (spec.standIn) X.bg = X.cut = null; const lite = isLight(t), B = W.find(b => t >= b.a && t < b.b), run = g => { if (g.kind === 'flash' || g.kind === 'soft' || g.kind === 'wipe' || g.kind === 'punch' || g.kind === 'end' || (t >= g.a && t < g.z)) g.part.draw(c, t - g.a, g.p, X); };
         const zoom = G.find(g => g.kind === 'punch' && t > g.a + PUNCH[0] && t < g.a + PUNCH[1]), graphics = () => G.filter(g => g.part.z < 6).forEach(run); if (zoom) M.punch(c, t - zoom.a, zoom.p, () => { c.drawImage(X.bg, 0, 0, 1280, 720); graphics(); });
-        fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); if (!zoom) graphics(); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite, spec.font); G.filter(g => g.part.z === 6).forEach(run);
+        fade(c, t, CAP, lite); if (B && !B.p.over) words(c, t, B, X); if (!zoom) graphics(); if (B && B.p.over) words(c, t, B, X); caption(c, t, CAP, lite, spec.font); G.filter(g => g.part.z >= 6).forEach(run);
       }
     };
   };

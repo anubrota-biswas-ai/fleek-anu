@@ -21,3 +21,5 @@
 @font-face { font-family: "Quicksand"; src: url("pairs/quicksand.woff2") format("woff2"); font-weight: 700; font-style: normal; }
 @font-face { font-family: "Pirata One"; src: url("pairs/pirata-one.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Archivo Narrow"; src: url("pairs/archivo-narrow.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Motion News"; src: url("pairs/news-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Motion News"; src: url("pairs/news-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; }
