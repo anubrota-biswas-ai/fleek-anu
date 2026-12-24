@@ -21,7 +21,7 @@ This style needs a real recording. Ask for:
 - **Captions:** a small white line builds word by word. Then the words that matter land under it, three times the size and in colour. No box, no bounce. They are fixed to the shot, so they move with the camera.
 - **Pages:** grey-white paper, darker corners, a little grain, always creeping forward. One colour on them, everything else grey.
 - **Three moments of full colour:** the name in ink, the ring of pages, the drawn plan. Keep them rare.
-- `tint: 'milo'` is sky, blue and navy. `tint: 'green'` is the green, yellow and orange of the original.
+- `tint: 'milo'` is the original with Milo blue wherever it was green. The orange picks, yellow ink, gold plan and warm petals stay. `tint: 'green'` is the original exactly.
 
 Any of the 12 font pairs works for captions and big words: set `font`. Graphical elements are not used here.
 

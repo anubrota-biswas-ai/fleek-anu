@@ -5,7 +5,7 @@
 // Every cut falls on a beat, so times are written in beats: b(6) is six beats in. A bar is four.
 const b = n => n * 60 / 110;
 window.Edit = Motion.story({
-  font: 'milo',
+  // font: leave this out to keep the style's own font. Or a pair from styles/fonts.jpg, for the big lines
   images: { /* wall: 'wallpaper.jpg', acme: 'acme.png' */ },
   sound: {
     effects: true, // every clip brings its own clicks, ticks and pops

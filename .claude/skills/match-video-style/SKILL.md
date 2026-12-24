@@ -17,10 +17,11 @@ description: Study a reference video and rebuild its captions, motion graphics a
 ## Rebuild it
 
 - Copy the idea, the layout and the timing. Do not reuse the reference's footage, logos, wording or people. Draw everything again.
-- Ask whose colours and fonts to use. If it is for milo.ai, use the Milo colours and ask for a font pair from `motion/styles/fonts.jpg`.
+- **Adapt lightly.** The person chose the reference because they like how it looks. Change its one brand colour to Milo blue, put in the Milo logo and words, and stop. Keep its fonts (or the nearest free ones), page colour, black, greys, warm colours, layout and timing. Recolouring everything in navy, blue and violet with the house font was tried on four styles, and the review was that it looks machine-made.
+- Fill screens with real sentences and names, not grey bars. Use photos or initials for people, never drawn faces.
 - Make new sounds and music in `motion/src/sound.js`. Never lift audio from the reference.
 - Build each part with the `add-motion-graphic` skill.
-- Put a frame of yours next to the same frame of the reference and compare. Fix what differs, then look again. For a whole clip, make a sheet with six moments of the reference on the top row and yours under them at the same times. It shows wrong timing at once.
+- Put a frame of yours next to the same frame of the reference and compare. If yours is bluer, emptier or lighter in weight, you have changed too much. Fix what differs, then look again. For a whole clip, make a sheet with six moments of the reference on the top row and yours under them at the same times. It shows wrong timing at once.
 - Measure the loudness of your music in low, middle and high bands beside the reference, second by second. A bed that is too heavy or too dull hides the small sounds.
 
 ## Save it as a style

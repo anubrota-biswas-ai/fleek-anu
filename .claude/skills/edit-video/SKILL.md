@@ -1,6 +1,6 @@
 ---
 name: edit-video
-description: Edit a finished talking-head cut, or make a product launch video, with captions, motion graphics, transitions and sound in a saved style. Always asks which style, font pair, graphical elements and parts the person wants before editing. Use when someone shares a video and asks to edit it, polish it, or add graphics, names a style ("customer story style", "testimonial style", "Notion Style", "Pletor", "clean data launch", "podcast edit", "product launch video", "the same style as last time", "words around the person"), or asks which edit styles, fonts, elements, transitions or graphics are available.
+description: Edit a finished talking-head cut, or make a product launch video, with captions, motion graphics, transitions and sound in a saved style. Always asks which style, font pair, graphical elements and parts the person wants before editing. Use when someone shares a video and asks to edit it, polish it, or add graphics, names a style ("customer story style", "testimonial style", "Notion Style", "Pletor", "clean data launch", "podcast edit", "quiet demo", "product launch video", "the same style as last time", "words around the person"), or asks which edit styles, fonts, elements, transitions or graphics are available.
 ---
 
 # Edit a video in a saved style
@@ -17,8 +17,8 @@ Do not write or render any part of the edit until the person has answered. This 
 
 **Then ask all four together**, with the question tool if there is one. It holds four answers per question, so offer the four that suit this footage best, and say in the question that any other name in the picture is fine too.
 
-1. **Style.** Customer story, podcast edit, clean data launch, Notion Style, Pletor, captions only, or match a reference video they share. For a product or feature launch, offer the three launch types first.
-2. **Fonts.** Four pairs that differ clearly from each other, never four similar ones. Say in a few words how each feels.
+1. **Style.** Customer story, podcast edit, clean data launch, Notion Style, Pletor, quiet demo, captions only, or match a reference video they share. For a product or feature launch, offer the four launch types first.
+2. **Fonts.** Notion Style, Pletor and quiet demo have fonts of their own: offer "the style's own font" first, as the suggested answer. Otherwise four pairs that differ clearly from each other, never four similar ones. Say in a few words how each feels.
 3. **Graphical elements.** More than one can be chosen. Start with those listed under "Goes with" for the likely fonts, and offer "none".
 4. **What to include.** More than one can be chosen: words around the person, motion graphics that explain, a name card, small captions.
 
@@ -37,8 +37,11 @@ Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its 
 | Clean data launch | A product launch or results: a speaker, cut with full-screen charts, ticks and music | `motion/styles/clean-data-launch.md` |
 | Notion Style | A product or feature launch with no speaker: headlines, product screens, music and small sounds | `motion/styles/notion-style.md` |
 | Pletor | A product launch with no speaker, led by lots of pictures: colour runs through everything as it arrives, and each scene melts into the next | `motion/styles/pletor.md` |
+| Quiet demo | A product explained by a voice: an almost empty page where one small thing at a time shows what is said | `motion/styles/quiet-demo.md` |
 
-For a launch type, question 3 (graphical elements) does not apply. Ask about sound instead: effects and music, effects only, or none. For Pletor, ask about its colours as well: Milo (sky, blue, violet) or warm (gold, pink, purple). For the podcast edit, ask about colours (Milo or green) and sound in place of question 3, and check the footage against "What to film" in its guide. Say that the music and effects are made by the library and free to use.
+For a launch type, question 3 (graphical elements) does not apply. Ask about sound instead: effects and music, effects only, or none. For quiet demo, ask whether there is a voice recording or a script. For the podcast edit, ask about sound in place of question 3, and check the footage against "What to film" in its guide. Say that the music and effects are made by the library and free to use.
+
+**Go light on the brand.** These styles look good as they are. Keep each one's own fonts, page colour, greys and range of colours. Milo is the logo, the words and one blue. Do not recolour a whole style, and do not add brand gradients. The full rule is "A light touch" in `motion/styles/quiet-demo.md`.
 
 Read the whole guide before planning.
 
@@ -50,7 +53,7 @@ The person may also have a private page called "Video edit styles", with a clip 
 2. **Listen.** Get the words and their times with the `caption-video` skill, and save them as `folder/words.json`.
 3. **Plan.** Go through the transcript shot by shot and pick one treatment for each line. Strong claims get big words. Lines that describe a process get a graphic. Everything else is a small caption, and reactions get nothing.
 4. **Cut out.** `python3 motion/prep.py cutout cut.mp4 0-3 20-25.6 --work folder` for the shots that have words behind the person. Paste the printed `mattes` and `head`. A mask must not cross a cut.
-5. **Write.** Copy the starter file of the chosen style, set `font` (and `mark`, if the style uses it) to the chosen names, and fill it in. Leave `sound` out unless they asked for effects or music.
+5. **Write.** Copy the starter file of the chosen style, set `font` (and `mark`, if the style uses it) to the chosen names, or leave `font` out for the style's own, and fill it in. Leave `sound` out unless they asked for effects or music.
 6. **Check stills.** `node motion/edit.mjs my-edit.js --src cut.mp4 --work folder --still 1.5,4,9 --sheet look.jpg`. Draw the start, middle and end of every part, and look at them all. Check for letters lost behind the head, words on white clothes, lines that touch, and two things on screen at once.
 7. **Render.** The same command with `--out final.mp4`. Leave out `--src` for a video made only of graphics. Allow about three seconds of work for each second of video.
 8. **Check the file.** `python3 motion/prep.py check cut.mp4 final.mp4`.

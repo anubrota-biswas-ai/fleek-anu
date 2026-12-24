@@ -7,8 +7,9 @@ Starter file: `pletor.js`, a whole 40 second film. Code: `../src/pletor.js` and 
 ## The look
 
 - Pale, empty pages. One thing in the middle at a time, with a lot of room round it.
-- **The travelling colour** is the whole style. Letters go sky, blue, violet, black, right end first. Pictures arrive in swapped colours and turn true about half a second later.
-- `tint: 'milo'` is sky, blue and violet. `tint: 'warm'` is gold, pink and purple. Set it once for the film.
+- **The travelling colour** is the whole style. Letters go gold, pink, purple, black, right end first. Pictures arrive in swapped colours and turn true about half a second later.
+- Pages are a warm off-white, type is black Inter, and the pictures are many colours: green, pink, blue, orange. Milo is only in the logo and the blue button.
+- `tint: 'milo'` keeps the colours of the original and makes the button Milo blue. `'warm'` has the original orange button. `'blue'` turns everything sky, blue and violet: use it only when someone asks for all Milo colours.
 - Lots of pictures: 8 to 38 at once, in rounded tiles. Your own pictures make the biggest difference. Without them, drawn tiles are used.
 - One upright serif line, over the ask box only. Everything else is medium weight.
 

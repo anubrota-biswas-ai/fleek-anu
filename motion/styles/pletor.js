@@ -6,8 +6,8 @@
 const h = n => n * 16 / 15;
 const ask = 'Which campaigns are burning budget this month?', steps = 'Read 412 campaigns from every ad account|Matched spend to orders|Checked the last 21 days|Writing the answer';
 window.Edit = Motion.story({
-  font: 'milo',
-  tint: 'milo', // or 'warm': gold, pink and purple
+  // font: leave this out to keep the style's own font. Or a pair from styles/fonts.jpg, for the big lines
+  tint: 'milo', // the original colours with Milo blue buttons. 'warm' has the orange buttons, 'blue' is all Milo colours
   images: { /* one: 'one.jpg', two: 'two.jpg' */ },
   sound: {
     effects: true, gain: -2, // every clip brings its own sounds. gain: how loud it all is

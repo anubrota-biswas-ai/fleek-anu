@@ -9,10 +9,11 @@ Starter file: `notion-style.js`. Code: `../src/notion.js` and `../src/sound.js`.
 - Two kinds of picture, taking turns: a plain pale page with one short headline, and a product window over a bright, leafy picture.
 - Headlines are black, centred, medium weight, close together. Six words or fewer, two lines at most.
 - Close-ups are very close. A button can fill a third of the frame.
-- One blue for whatever is active. People are small ink portraits.
+- Pages are a warm grey, type is black, the side list is grey. One Milo blue for whatever is active, and nothing else in brand colours.
+- Screens show real sentences, never grey bars. People are an initial in a circle or their own photo, never a drawn face.
 - The pointer is large and dark with a white edge, and it is how the viewer knows where to look.
 
-Any of the 12 font pairs works for the headlines: set `font`. The app screens stay in DM Sans. Graphical elements are not used here.
+The style has its own font, Inter, heavy and tight. Keep it unless the person asks for another. A pair set with `font` changes the headlines only. Graphical elements are not used here.
 
 ## Clips
 

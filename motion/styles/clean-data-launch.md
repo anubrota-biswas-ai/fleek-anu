@@ -6,10 +6,10 @@ Starter file: `clean-data-launch.js`. Code: `../src/launch.js` and `../src/sound
 
 ## The look
 
-- Pages are off-white, pale blue or deep navy. One idea on each, with at least half of the page left empty.
+- Pages are a warm off-white, stone or near-black. One idea on each, with at least half of the page left empty.
 - Lines are one pixel thick, with a small dot where they meet.
 - Type is one light sans at two sizes: very large figures, small labels. Two-word labels step down like a stair.
-- Colour marks the product and one rival group. Everything else is pale blue or grey.
+- Milo blue marks one group. The rest are black, pale blue and dusty pink, and the small pictures are earthy: wine, sand, olive, rust.
 - No captions. The speaker says it, the page shows it.
 
 Any of the 12 font pairs works: set `font`, as in the customer story style. Graphical elements are not used here.
