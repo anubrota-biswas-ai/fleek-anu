@@ -28,7 +28,7 @@ Take out any step that is not true of the product. Keep the order.
 | Words in a ring of light | `af-arch` | The opening. The first line sits alone in the middle, then moves up for the second |
 | Lines tie into a knot | `af-knot` | A problem with a name: a hold-up, a queue. Leave it out if you have no such word. Never for how the product works |
 | The glass logo | `af-logo` | The product's name. `swap` is the word that replaces the sentence, at `turn`. Keep the sentence to six words or so |
-| The logo builds a page | `af-page` | Straight after the logo, which is still being held. The one big moment. `first` is struck out and `then` takes its place |
+| The logo builds a page | `af-page` | Straight after the logo, which is still being held. The one big moment. `then` is written above `first`, so put the claim in `then`: first `not weeks`, then `in minutes` |
 | A line on the light | `af-line` | Any sentence. Two or three in a film |
 | A ring of cards | `af-ring` | What the product knows about: orders, stock, invoices |
 | Apps in orbit | `af-orbit` | What it connects to. Three to five, with `apps` or your own logos |
@@ -47,7 +47,8 @@ In words, `/` starts a new line and `|` splits a list. `logo` takes a picture wi
 - **One typeface**, Inter at its normal weight, set tight. One size for sentences. Capitals only on the page that builds itself. Any font pair works with `font`, but the plain one is most of the style.
 - **Black, and one blue.** The light is royal blue with a paler edge. Screens are dark grey with a hairline. Only the report is white.
 - **Keep the light down.** It moves slowly at the edges and never sits behind words. `light` is .8 as standard. 1 is as bright as the video this came from, 0 is plain black. Lines may glow a little. Nothing else does.
-- `tint: 'milo'` nudges the blue towards Milo. `tint: 'azure'` is as in the video. Change nothing else.
+- `tint: 'milo'` nudges the blue towards Milo. `tint: 'azure'` is as in the video. `tint: 'navy'` takes its colours from milo.ai/data-platform: navy in place of black, and words that arrive in cyan. Use it when someone asks for that page's colours, with `light` at about .6. Change nothing else.
+- `back: 'dots'` puts a landscape of small moving points behind the words of `af-arch` and `af-line`, from the top of the same page. Use it for the first one or two sentences only, and give the shot after them `after: 'dots'` so it melts away.
 - **Fill the screens** with believable names, sentences and figures from one made-up company, or the real product. Never grey bars.
 
 ## Movement

@@ -9,7 +9,7 @@ const LIGHT = .8; // 0 is plain black, 1 is as bright as the video it came from
 const shot = (id, a, z, props) => ['clip', a, z, { id, props: Object.assign({ clock: a, light: LIGHT }, props) }];
 window.Edit = Motion.story({
   // font: 'editorial', // any pair from styles/fonts.jpg. Leave it out for the style's own font, which suits it best
-  tint: 'milo', // or 'azure', as in the video it came from
+  tint: 'milo', // or 'azure', as in the video it came from, or 'navy', as on milo.ai/data-platform
   sound: {
     effects: true,
     // drop: the bass comes in, here on the page that builds. thin: bass and drums rest while the app is on screen. lift: air rising into a cut. hits: one deep hit
