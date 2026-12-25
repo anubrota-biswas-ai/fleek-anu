@@ -12,6 +12,10 @@ if (!file) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire('/')('playwright'); }
 const K = o.size === '4k' ? 2 : 1, W = 1920 * K, H = 1080 * K, FPS = +(o.fps || 25), N = W * H, work = path.resolve(o.work || '.'), code = fs.readFileSync(file, 'utf8'), src = o.src && path.resolve(o.src);
 if (K > 1 && src) { console.log('--size 4k is for videos made only of graphics. This edit has a cut, which is 1920 x 1080.'); process.exit(1); }
+if (src) { // frames are read raw, so a cut of any other size would come out scrambled
+  const [w, h, r] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'csv=p=0', src]).toString().trim().split(','), fps = r.split('/').reduce((a, b) => a / b);
+  if (+w !== W || +h !== H || Math.abs(fps - FPS) > .01) { console.log(`The cut must be ${W} x ${H} at ${FPS} frames a second. This is ${w} x ${h} at ${+fps.toFixed(2)}. Convert it first:\n  ffmpeg -i "${o.src}" -vf "scale=${W}:${H}:force_original_aspect_ratio=increase:flags=lanczos,crop=${W}:${H},fps=${FPS}" -c:v libx264 -crf 14 -c:a copy cut.mp4`); process.exit(1); }
+}
 const read = f => JSON.parse(fs.readFileSync(path.join(work, f), 'utf8'));
 const frames = () => Math.round(+execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', src]).toString().trim());
 /** Frames of a video in order, one buffer at a time. */

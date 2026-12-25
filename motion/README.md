@@ -1,10 +1,11 @@
 # Motion graphics library
 
-330 editable motion graphics for milo.ai videos, 36 sounds, five music beds and six saved edit styles to use them in.
+342 editable motion graphics for milo.ai videos, 36 sounds, six music beds and seven saved edit styles to use them in.
 
 - **117 from the website:** pixel gradients and pixel lettering, Slack, Teams, WhatsApp and phone chats, dashboards, 3D block scenes, data flow diagrams, headlines, tickers and buttons.
 - **16 for the customer story style:** words that sit around a speaker, plain captions, explaining graphics and transitions. See [styles/customer-story.md](styles/customer-story.md).
 - **23 for the podcast edit:** a recorded conversation cut fast, with two-size captions, full-screen pages, a name card in ink, two kinds of cut and their sounds. It includes what to film. See [styles/podcast-edit.md](styles/podcast-edit.md).
+- **12 for the podcast trailer:** two people talking, cut into a one minute trailer. Small lines with one big serif word, words that change sides, a drawn studio, a phone on a painted wall, the episode on its own page, and an ending cut off before the answer. See [styles/podcast-trailer.md](styles/podcast-trailer.md).
 - **92 for product launch videos,** in four types: [clean data](styles/clean-data-launch.md), where a speaker is cut with full-screen charts, [Notion Style](styles/notion-style.md), told by the product's own screens, [Pletor](styles/pletor.md), where pictures and words arrive through a moving band of colour, and [quiet demo](styles/quiet-demo.md), where a voice explains and one small thing at a time shows it. Each clip brings its own sounds.
 - **28 font pairs and graphical elements.**
 - **54 general clips:** 51 are rebuilt or adapted from a 92-second reference video (captions, name tags, headlines that pass behind a speaker, animated logos, dashboards, B-roll, a bento montage, glass scenes, device mockups, an end card). Three dashboards (`dash-overview`, `dash-feed`, `dash-bars`) are new, in the same style.
@@ -121,7 +122,7 @@ All the names are in `styles/customer-story.md`, with pictures in `styles/fonts.
 
 `prep.py` finds the shots, cuts the person out for words behind them, and checks the finished file. Run it with `--help`.
 
-In Claude Code, say "edit this in the customer story style", "make this a podcast edit", "make a launch video in Notion Style", "make a launch video in the Pletor style", "make a quiet demo" or "use the clean data launch". The `edit-video` skill has the steps.
+In Claude Code, say "edit this in the customer story style", "make this a podcast edit", "make a podcast trailer", "make a launch video in Notion Style", "make a launch video in the Pletor style", "make a quiet demo" or "use the clean data launch". The `edit-video` skill has the steps.
 
 ## Edit a finished cut
 
@@ -146,7 +147,7 @@ Add `sound` to a style file to mix effects and music under the voice:
 sound: { effects: true, music: { bed: 'groove', stops: [[8.3, 8.95]] }, extra: [['tick', 4.2]] }
 ```
 
-`effects` plays the sounds that belong to each clip. The beds are `steady`, `groove` and `bounce`. `stops` are silences before a reveal. `gain` turns it all down, for example `-3`. All the sounds are made in `src/sound.js`: listen to them in the gallery.
+`effects` plays the sounds that belong to each clip. The beds are `steady`, `groove`, `bounce`, `undertow`, `daylight` and `slowburn`. `stops` are silences before a reveal. `gain` turns it all down, for example `-3`. All the sounds are made in `src/sound.js`: listen to them in the gallery.
 
 ## Use on a web page
 
@@ -183,7 +184,7 @@ The clips move at 25 frames a second, as the reference does. The main fonts are 
 
 ## Files
 
-- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `pairs.js` (font pairs and graphical elements), `sound.js` (sounds and music), `podcast.js` (the podcast edit), `launch.js`, `notion.js`, `pletor.js` and `demo.js` with `demo-app.js` (the four product launch types), `icons.js` (line icons), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
+- `src/`: `core.js` (engine), `text.js` (captions, tags, headlines, chart), `bento.js` (montage and tiles), `scenes.js` (glass, devices, end card), `broll.js` (animated logos, dashboards, cutaway shots), `story.js` (the customer story style), `pairs.js` (font pairs and graphical elements), `sound.js` (sounds and music), `podcast.js` (the podcast edit), `trailer.js` (the podcast trailer), `launch.js`, `notion.js`, `pletor.js` and `demo.js` with `demo-app.js` (the four product launch types), `icons.js` (line icons), `replay.js` (plays the website recordings), `milo.js` and `milo-site.js` (the Milo clips)
 - `data/milo.json.gz`: the website recordings
 - `tools/`: records the website again
 - `gallery.src.html`: the gallery page
