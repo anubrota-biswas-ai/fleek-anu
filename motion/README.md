@@ -126,7 +126,7 @@ In Claude Code, say "edit this in the customer story style", "make this a podcas
 ## Edit a finished cut
 
 ```bash
-node motion/edit.mjs edit.js --src talk.mp4 --work folder --out final.mp4
+node motion/edit.mjs edit.js --src talk.mp4 --work folder --out final.mp4      # --size 4k for a video made only of graphics
 ```
 
 This lays graphics and captions over a finished 1920 × 1080, 25 fps cut. It copies the sound untouched, unless the edit asks for more. Leave out `--src` for a video made only of graphics. `--still 1.5,20,61 --sheet look.jpg` draws single frames to check first.

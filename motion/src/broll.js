@@ -63,7 +63,7 @@
       at(c, d - 60, (y - 287) * .9 - 14, () => { c.rotate(-.012); M.put(c, wall(env), 0, 0); });
       c.fillStyle = rad(c, r - 300, y, 40, 470, [[0, 'rgba(214,228,255,.5)'], [.45, 'rgba(190,206,255,.16)'], [1, 'rgba(190,206,255,0)']]); c.fillRect(0, 0, 1280, 720);
       const b = M.buffer('sign', 760, 200, env, x => brand(x, 380, 100, 610, 104, p, '#f7fbff')), sh = M.buffer('signsh', 760, 200, env, x => { M.put(x, b); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#26384a'; x.fillRect(0, 0, 760, 200); });
-      at(c, r - 305, y, () => { c.rotate(-.018); for (let i = 7; i > 0; i--) M.put(c, sh, -380 + i * 1.1, -100 + i * .9); c.shadowColor = '#c9dcff'; c.shadowBlur = 34 * env.s; M.put(c, b, -380, -100); c.shadowBlur = 12 * env.s; M.put(c, b, -380, -100); });
+      at(c, r - 305, y, () => { c.rotate(-.018); for (let i = 7; i > 0; i--) M.put(c, sh, -380 + i * 1.1, -100 + i * .9); c.shadowColor = '#c9dcff'; c.shadowBlur = 34 * env.s / (window.__k || 1); M.put(c, b, -380, -100); c.shadowBlur = 12 * env.s / (window.__k || 1); M.put(c, b, -380, -100); });
       const soft = (key, fn) => once(key, 1500, 800, env, x => { x.filter = `blur(${1.6 * env.s}px)`; fn(x); x.filter = 'none'; });
       M.put(c, soft('signchairs', x => { chair(x, 216, 500, .8); chair(x, 950, 572, 1); }), d * 1.4 - 100, 0); at(c, 1160 + d * 1.4, 720, () => { c.rotate(.008 * Math.sin(t * 1.6)); M.put(c, soft('signplant', x => plant(x, 750, 690, 1, 0)), -750, -720); }); c.restore();
       M.scrim(c, 1);

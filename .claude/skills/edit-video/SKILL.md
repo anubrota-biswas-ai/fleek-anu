@@ -47,7 +47,7 @@ Read the whole guide before planning.
 
 The person may paste a line copied from the library page, such as: Use “Messy spreadsheet” (story-sheet) from the motion graphics library. The id in brackets is the clip. Use the part with the same name in the style guide if there is one, otherwise the `clip` part. Ask for the time if they left it out.
 
-The person may also have a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files.
+The person may also have a private page called "Video edit styles", with a clip of every type, saved logos and a finished example edit. If you can list their artifacts, find it by that name and take logos and the example from its files. It also holds saved drafts, films they liked, under the style they belong to. If they name a draft, start from its source in the page's `edit/` files.
 
 1. **Look.** `python3 motion/prep.py shots cut.mp4 --work folder` lists the cuts and makes a picture of every shot. The cut must be 1920 × 1080 at 25 frames a second.
 2. **Listen.** Get the words and their times with the `caption-video` skill, and save them as `folder/words.json`.
@@ -55,7 +55,7 @@ The person may also have a private page called "Video edit styles", with a clip 
 4. **Cut out.** `python3 motion/prep.py cutout cut.mp4 0-3 20-25.6 --work folder` for the shots that have words behind the person. Paste the printed `mattes` and `head`. A mask must not cross a cut.
 5. **Write.** Copy the starter file of the chosen style, set `font` (and `mark`, if the style uses it) to the chosen names, or leave `font` out for the style's own, and fill it in. Leave `sound` out unless they asked for effects or music.
 6. **Check stills.** `node motion/edit.mjs my-edit.js --src cut.mp4 --work folder --still 1.5,4,9 --sheet look.jpg`. Draw the start, middle and end of every part, and look at them all. Check for letters lost behind the head, words on white clothes, lines that touch, and two things on screen at once.
-7. **Render.** The same command with `--out final.mp4`. Leave out `--src` for a video made only of graphics. Allow about three seconds of work for each second of video.
+7. **Render.** The same command with `--out final.mp4`. Leave out `--src` for a video made only of graphics, and add `--size 4k` if they want 3840 × 2160: everything is drawn again at that size. Allow about three seconds of work for each second of video.
 8. **Check the file.** `python3 motion/prep.py check cut.mp4 final.mp4`.
 9. **Hand over** the final file, a smaller copy, the subtitles, and a list of names and logos to confirm. Say that nobody has listened to it if that is so.
 

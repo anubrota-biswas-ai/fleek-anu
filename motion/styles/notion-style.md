@@ -81,3 +81,12 @@ Music: `{ bed: 'groove' }`, 110 beats a minute, so a beat is 0.545 seconds and a
 3. Never show a customer's name or logo without permission. The names in the roll are made up.
 4. Do not use the whistle more than twice.
 5. The end is the mark and the name. No button, no web address.
+6. Every headline in the film has the same font, weight, spacing and colour, the first and last included. Colour is for one or two key words, such as the product's name.
+7. No spreading glow round boxes, cards or words. At most a faint light on a thin line.
+8. To show many apps, let their names and logos roll under one headline, then stand them in one row. A diagram with wires looks busy.
+9. Ask how the product answers: aloud, or in text. Never show a voice wave or play a voice for a product that only writes.
+10. Make a tune of its own for a real film. The groove is close to the kind of music this style is known for. For more energy, keep the tune and the speed, and add a kick, claps and a fuller bass that build from scene to scene.
+
+## Saved drafts
+
+A finished film the person liked can be the starting point for the next one. Drafts are kept with their video on their private "Video edit styles" page, under Notion Style, and their source is in that page's `edit/` files. Copy the folder into `motion/out/`, which git ignores, and change the words, screens and times. Still ask the four questions first. Never commit a draft: it can show features that are not out yet.
