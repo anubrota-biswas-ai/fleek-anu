@@ -88,6 +88,18 @@ node motion/tools/pack.mjs motion/out/site && node motion/build.mjs
 
 `tools/site.json` lists every graphic, its page and how to find it. `tools/labels.json` holds the wording of the 3D scenes, whose labels are outlines on the page. `pack.mjs` replaces the whole set, so give it a folder that holds all of them.
 
+## Add a voice
+
+```bash
+python3 motion/voice.py say lines.json --voice bf_emma --out folder/voice.wav
+```
+
+```bash
+python3 motion/voice.py mix film.mp4 folder/voice.wav --out final.mp4
+```
+
+The first reads a script aloud, each line at the second you give it. The second puts it over the finished film and dips the music under it. It is a computer voice that runs on your machine and is free to use. Listen to it before you share it.
+
 ## Transcribe a talk
 
 ```bash

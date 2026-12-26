@@ -1,6 +1,6 @@
 # App feature
 
-For showing what an app does, feature by feature, in 45 to 60 seconds with no speaker on camera. Everything happens in the dark, in one slow moving blue light. White words arrive as they are said, a glass logo turns, and the app's own screens come forward one at a time.
+For showing what an app does, feature by feature, in 45 to 60 seconds with no speaker on camera. Everything happens in the dark, in one slow moving blue light. White words arrive as they are said, the logo shines, and the app's own screens come forward one at a time.
 
 Not the same as [Notion Style](notion-style.md), which is bright, quick and led by headlines, or the [quiet demo](quiet-demo.md), which is a pale page with one small thing on it. This one is darker, deeper and more like a trailer for an app.
 
@@ -27,8 +27,8 @@ Take out any step that is not true of the product. Keep the order.
 | --- | --- | --- |
 | Words in a ring of light | `af-arch` | The opening. The first line sits alone in the middle, then moves up for the second |
 | Lines tie into a knot | `af-knot` | A problem with a name: a hold-up, a queue. Leave it out if you have no such word. Never for how the product works |
-| The glass logo | `af-logo` | The product's name. `swap` is the word that replaces the sentence, at `turn`. Keep the sentence to six words or so |
-| The logo builds a page | `af-page` | Straight after the logo, which is still being held. The one big moment. `then` is written above `first`, so put the claim in `then`: first `not weeks`, then `in minutes` |
+| The shining logo | `af-logo` | The product's name. `swap` is the word that replaces the sentence, at `turn`. Keep the sentence to six words or so |
+| The logo builds a page | `af-page` | Straight after the logo, which is still being held. The one big moment. `then` is written above `first`, so put the claim in `then`: first `not weeks`, then `in minutes`. With a voice, set `under: true`, and write them in the order they are said |
 | A line on the light | `af-line` | Any sentence. Two or three in a film |
 | A ring of cards | `af-ring` | What the product knows about: orders, stock, invoices |
 | Apps in orbit | `af-orbit` | What it connects to. Three to five, with `apps` or your own logos |
@@ -40,7 +40,7 @@ Take out any step that is not true of the product. Keep the order.
 | One word among floating cards | `af-depth` | The feeling at the end: sorted, clear, done. One word |
 | The logo and the last line | `af-end` | The end. One sentence and nothing else: no address and no button |
 
-In words, `/` starts a new line and `|` splits a list. `logo` takes a picture with a clear background and gives it the same glass edges. `pics` and `image` take real screenshots, which beat the drawn screens every time.
+In words, `/` starts a new line and `|` splits a list. `logo` takes a picture with a clear background and runs the same colour through its shape. `pics` and `image` take real screenshots, which beat the drawn screens every time.
 
 ## The look
 
@@ -50,6 +50,8 @@ In words, `/` starts a new line and `|` splits a list. `logo` takes a picture wi
 - `tint: 'milo'` nudges the blue towards Milo. `tint: 'azure'` is as in the video. `tint: 'navy'` takes its colours from milo.ai/data-platform: navy in place of black, and words that arrive in cyan. Use it when someone asks for that page's colours, with `light` at about .6. Change nothing else.
 - `back: 'dots'` puts a landscape of small moving points behind the words of `af-arch` and `af-line`, from the top of the same page. Use it for the first one or two sentences only, and give the shot after them `after: 'dots'` so it melts away.
 - **Fill the screens** with believable names, sentences and figures from one made-up company, or the real product. Never grey bars.
+
+- **The logo is flat and white**, with a band of cyan, blue and violet running through it. `flat: false` gives the solid glass logo from the video this came from. The person who uses this library did not like that one, so do not offer it.
 
 ## Movement
 
@@ -61,6 +63,8 @@ In words, `/` starts a new line and `|` splits a list. `logo` takes a picture wi
 - The pointer moves only when it is about to do something.
 
 ## Voice and sound
+
+**Always suggest a voice, and suggest it first.** The style is built on one, and a version without it was sent back. If there is no recording, `python3 motion/voice.py` reads the script aloud on this machine, free to use, and `voice.py mix` puts it over the finished film. Then the music can stay at `gain: -5`. Say that it is a computer voice, and send two or three others to choose from.
 
 It works best with a calm voice reading about 110 words a minute. Record it first, get the time of each word with the `caption-video` skill, and give each shot `at: '0,.42,.82'`, the time of each word counted from the start of that shot. Set `gain: -6` or lower so the voice stays on top. With no voice, words come at an even pace.
 
@@ -91,4 +95,5 @@ Ask the four questions in `.claude/skills/edit-video/SKILL.md`, every time. Ask 
 4. No spreading glow, no gradients on words and no second accent colour.
 5. Show only what the product does today, and only apps it connects to.
 6. No faces, profile pictures or phones.
-7. The end is the logo and one line.
+7. A list such as "dashboards, apps, automations" is read as one sentence, and each word placed on its screen.
+8. The end is the logo and one line.

@@ -39,9 +39,9 @@ Styles live in `motion/styles/`. Each has a guide (`.md`) with the names of its 
 | Notion Style | A product or feature launch with no speaker: headlines, product screens, music and small sounds | `motion/styles/notion-style.md` |
 | Pletor | A product launch with no speaker, led by lots of pictures: colour runs through everything as it arrives, and each scene melts into the next | `motion/styles/pletor.md` |
 | Quiet demo | A product explained by a voice: an almost empty page where one small thing at a time shows what is said | `motion/styles/quiet-demo.md` |
-| App feature | An app shown feature by feature, like a trailer: a glass logo, words that arrive as they are said, and the app's own screens coming out of the dark | `motion/styles/app-feature.md` |
+| App feature | An app shown feature by feature, like a trailer: a shining logo, words that arrive as they are said, and the app's own screens coming out of the dark | `motion/styles/app-feature.md` |
 
-For a launch type, question 3 (graphical elements) does not apply. Ask about sound instead: effects and music, effects only, or none. For quiet demo and app feature, ask whether there is a voice recording or a script. For both podcast styles, ask about sound in place of question 3, and check the footage against "What to film" in its guide. Say that the music and effects are made by the library and free to use.
+For a launch type, question 3 (graphical elements) does not apply. Ask about sound instead: effects and music, effects only, or none. For quiet demo and app feature, suggest a voice as the first answer, and ask whether there is a recording. If not, write a script and read it with `motion/voice.py`. For both podcast styles, ask about sound in place of question 3, and check the footage against "What to film" in its guide. Say that the music and effects are made by the library and free to use.
 
 **Go light on the brand.** These styles look good as they are. Keep each one's own fonts, page colour, greys and range of colours. Milo is the logo, the words and one blue. Do not recolour a whole style, and do not add brand gradients. The full rule is "A light touch" in `motion/styles/quiet-demo.md`.
 
