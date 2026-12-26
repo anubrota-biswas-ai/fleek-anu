@@ -1,0 +1,4 @@
+/* DM Sans and DM Mono, both under the SIL Open Font License (see OFL-*.txt). */
+@font-face { font-family: "Motion Sans"; src: url("dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; }
+@font-face { font-family: "Motion Sans"; src: url("dm-sans-italic.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; }
+@font-face { font-family: "Motion Mono"; src: url("dm-mono.woff2") format("woff2"); font-weight: 500; font-style: normal; }
