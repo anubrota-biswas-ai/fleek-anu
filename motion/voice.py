@@ -47,13 +47,14 @@ def say(a):
 
 def mix(a):
     """A little warmth and evenness on the voice, a hint of a room, and music that dips while someone speaks."""
-    chain = ('[1:a]aresample=48000,highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3400:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140:makeup=1.6,'
-             'loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad,asplit=3[v][k][r];[r]aecho=0.8:0.5:31|47:0.10|0.07,volume=-9dB[room];'
-             f'[0:a]volume={a.music}dB,equalizer=f=1800:t=q:w=.8:g=-2[m];[m][k]sidechaincompress=threshold=0.02:ratio=3.2:attack=60:release=420[d];[v][d][room]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.84:level=0[a]')
+    if a.as_is: voice = '[1:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11:linear=true,aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[v][k];'; tail = '[v][d]amix=inputs=2'
+    else: voice = ('[1:a]aresample=48000,highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3400:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140:makeup=1.6,'
+             'loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad,asplit=3[v][k][r];[r]aecho=0.8:0.5:31|47:0.10|0.07,volume=-9dB[room];'); tail = '[v][d][room]amix=inputs=3'
+    chain = (voice + f'[0:a]volume={a.music}dB,equalizer=f=1800:t=q:w=.8:g=-2[m];[m][k]sidechaincompress=threshold=0.02:ratio=3.2:attack=60:release=420[d];{tail}:duration=longest:normalize=0,alimiter=limit=0.84:level=0[a]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.film, '-i', a.voice, '-filter_complex', chain, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', a.out], check=True); print(a.out)
 
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='do', required=True)
 q = s.add_parser('say'); q.add_argument('lines'); q.add_argument('--voice', default='bf_emma'); q.add_argument('--out', default='voice.wav')
-q = s.add_parser('mix'); q.add_argument('film'); q.add_argument('voice'); q.add_argument('--out', default='final.mp4'); q.add_argument('--music', type=float, default=0, help='louder or quieter music, in dB')
+q = s.add_parser('mix'); q.add_argument('film'); q.add_argument('voice'); q.add_argument('--out', default='final.mp4'); q.add_argument('--music', type=float, default=0, help='louder or quieter music, in dB'); q.add_argument('--as-is', action='store_true', help='a real or finished recording: set its loudness and leave the voice alone')
 a = p.parse_args(); {'say': say, 'mix': mix}[a.do](a)
