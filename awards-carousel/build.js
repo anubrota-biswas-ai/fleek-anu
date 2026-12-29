@@ -24,6 +24,7 @@ const THEMES = {
     ramp: {
       sky: ['#ffffff', '#f7fcff', '#edf8ff', '#e5f5ff', '#ddf2ff', '#d5f0ff', '#cfedff', '#c8ecff', '#b9e4ff', '#b3dfff', '#add9fe', '#a3cefc'],
       blue: ['#ffffff', '#f8fbff', '#f0f6ff', '#e6f0ff', '#dbe9ff', '#d0e2ff', '#c5dbff', '#bad4ff', '#aecbfd', '#a3c1fb', '#9abbf7', '#98b2f4'],
+      white: ['#ffffff', '#ffffff', '#fdfeff', '#fbfdff', '#f8fcff', '#f5faff', '#f1f8ff', '#edf6ff', '#e8f3ff', '#e3f0ff', '#deedff', '#d9e9ff'],
       violet: ['#ffffff', '#fbfaff', '#f5f3ff', '#efecff', '#e8e4ff', '#e1dcff', '#dad4ff', '#d3cbff', '#cbc2ff', '#c3b8ff', '#baaaff', '#ab9cf5'],
     },
     pal: {
@@ -190,9 +191,9 @@ footer{top:1283px;height:38px;display:flex;justify-content:center;align-items:ce
 .milo h1{font-weight:500;font-size:118px;letter-spacing:-.04em;line-height:116px;top:102px}.milo h1 span{color:#2c66f2}
 .milo.cover h1{font-size:162px;line-height:176px;letter-spacing:-.045em;top:52px;left:0}.milo.outro h1{font-size:112px;line-height:112px;top:98px}
 .milo .aside{color:#2c66f2;font-weight:500;font-size:56px;letter-spacing:-.03em;top:420px}
-.milo .kick{color:#2c66f2;font-weight:600;font-size:20px;letter-spacing:-.005em}
+.milo .kick{color:#2c66f2;font-weight:600;font-size:19px;letter-spacing:.04em}
 .milo .card,.milo .pill{border-radius:2px}.milo .award{border-radius:0;font-weight:500;font-size:16px;letter-spacing:-.01em}
-.milo .win b{font-weight:600;font-size:22px;letter-spacing:-.02em}.milo .pill{font-weight:600;letter-spacing:-.02em}.milo .pill i{letter-spacing:0;font-weight:500}
+.milo .win b{font-weight:600;text-wrap:balance;font-size:22px;letter-spacing:-.02em}.milo .pill{font-weight:600;letter-spacing:-.02em}.milo .pill i{letter-spacing:0;font-weight:500}
 .milo footer{font-weight:500;color:#3b4a5c}.milo footer img{border-radius:6px}.milo footer strong{font-weight:600;color:#0b1a2e}
 .note{position:absolute;right:36px;top:1283px;font:500 15px/38px "Host Grotesk";color:#3b4a5c;z-index:5}` : '');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Awards carousel</title><style>${css}</style></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="milo" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#7ba9ff"/><stop offset=".5" stop-color="#9b8cff"/><stop offset="1" stop-color="#b377ff"/></linearGradient></defs></svg>${data.slides.map(render).join('')}</body></html>`;
