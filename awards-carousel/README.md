@@ -2,7 +2,7 @@
 
 Working replica of a LinkedIn "2026 awards" carousel, rebuilt as an editable template. Internal reference: the author name, photo and picks on it are someone else's, so swap them before anything is posted.
 
-`node build.js` writes `export/` (six 2160×2700 PNGs, a 1080×1350 PDF, one self-contained HTML file).
+`node build.js [content.json] [outDir]` writes 2160×2700 PNGs, a 1080×1350 PDF and one self-contained HTML file. Defaults: `slides.json`, `export/`.
 
 - `slides.json`: all copy, awards, cards, author, camera per slide
 - `city.json`: skyline (building heights by grid cell, towers, props)
@@ -37,3 +37,10 @@ The background never matches the lit district.
 **Grid.** 15×15 cells, 2:1 isometric, 3×3 blocks split by dashed streets. Category slides drop every other building to 0.42× height (minimum 18) and swap ink outlines for pale lavender.
 
 **Components.** 2px ink outline, 10px radius, hard 4px/4px ink shadow, no blur. Cards are 280 or 300px wide on 36px margins. Badges are a white disc with an ink ring on a short pole; pairs overlap by about 30%. The plate fades out over the last ~80px above the footer.
+
+## Themes
+
+Set `"theme"` in the content file. The scene, cameras and layouts are shared; only the brand layer changes.
+
+- `original` (default): everything described above.
+- `milo`: taken from milo.ai. Host Grotesk throughout (500 headlines, tight tracking), navy ink `#0b1a2e`, blue `#2c66f2` for the accent line and kicker, four district colours (blue, violet, sky, lavender), 2px corners. Backgrounds are the site's 3:1 brick mosaic (`sky`, `blue`, `violet`), with pixel slide numbers, pixel clouds and square data points on the arcs. Set `"hq": "milo"` to put the app icon on the central tower instead of the medal, and `"note"` for small print on card slides.
