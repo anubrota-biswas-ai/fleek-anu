@@ -44,3 +44,9 @@ Set `"theme"` in the content file. The scene, cameras and layouts are shared; on
 
 - `original` (default): everything described above.
 - `milo`: taken from milo.ai. Host Grotesk throughout (500 headlines, tight tracking), navy ink `#0b1a2e`, blue `#2c66f2` for the accent line and kicker, four district colours (blue, violet, sky, lavender), 2px corners. Backgrounds are the site's 3:1 brick mosaic (`sky`, `blue`, `violet`), with pixel slide numbers, pixel clouds and square data points on the arcs. Set `"hq": "milo"` to put the app icon on the central tower instead of the medal, and `"note"` for small print on card slides.
+
+## Moving winners and blurring logos
+
+- Give each entry in `towers` its own height `"h"` and the content file controls the whole skyline: listed cells become towers, everything else becomes a plain building.
+- `"blur": ["i,j", ...]` on a slide blurs the logos on those towers (used on the cover as a teaser).
+- `logos/clay.svg` and `logos/salesfinity.svg` are text placeholders. Replace them with the official marks before publishing.

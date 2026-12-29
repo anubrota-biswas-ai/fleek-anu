@@ -30,6 +30,7 @@ const THEMES = {
     pal: {
       blue: { t: '#8dbcff', l: '#4b8bf8', r: '#2c66f2', arc: '#2c66f2', glass: '#fff' }, violet: { t: '#b3a6ff', l: '#7f68f3', r: '#5f49dc', arc: '#5f49dc', glass: '#fff' },
       sky: { t: '#c8ecff', l: '#91d8ff', r: '#60bbff', arc: '#3aa3ee' }, lavender: { t: '#e8e4ff', l: '#cfc5ff', r: '#b5a5fb', arc: '#9783ee' },
+      orchid: { t: '#ecc9ff', l: '#d39bfb', r: '#b377ff', arc: '#a35ff0' },
     },
     hq: { t: '#1d3358', l: '#10213b', r: '#0b1a2e' }, hqGlass: '#77cdff',
     prop: { ball: '#7f68f3', roof: '#4b8bf8', tank: '#c8ecff', lip: '#f0f9ff', tree: '#91d8ff', lines: '#9aa7b6', y: '#91d8ff', m: '#b3a6ff', p: '#8dbcff' },
@@ -49,6 +50,8 @@ const LOGO = {
   milo: { f: 'milo.svg', size: .62, pairSize: .52, pairDx: -.13, fill: 'url(#milo)' }, openai: { f: 'openai.svg', size: .75 }, notion: { f: 'notion.svg', size: .56 },
   gemini: { f: 'gemini.svg', size: .66 }, claude: { f: 'claude.svg', size: .72, fill: '#d97757', white: true },
   grokbot: { f: 'grokbot.svg', size: 1.06 },
+  canva: { f: 'canva.svg', size: 1 }, apollo: { f: 'apollo.svg', size: 1.02, fill: '#ebf212' }, smartlead: { f: 'smartlead.svg', size: .9, fill: '#6e58f1' },
+  fullenrich: { f: 'fullenrich.svg', size: .7 }, heyreach: { f: 'heyreach.svg', size: 1.15 }, clay: { f: 'clay.svg', size: .98 }, salesfinity: { f: 'salesfinity.svg', size: .9 },
 };
 const FILL = {"huddlekit": "#ff5800", "hightouch": "#034a4e", "vimcal": "#050112", "wispr": "#1a1a1a"}; // disc colour behind raster logos that are not on white
 for (const f of fs.readdirSync(at('logos')).filter(f => f != 'avatar.png')) {
@@ -58,7 +61,7 @@ const logo = (k, cx, cy, r, paired) => {
   const L = LOGO[k]; if (!L) throw Error('No logo file for ' + k);
   const s = 2 * r * (paired && L.pairSize || L.size), dx = paired && L.pairDx ? L.pairDx * 2 * r : 0;
   return (L.fill ? `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${L.fill}"/>` : '') +
-    `<image href="${uri(L.f)}" x="${n(cx + dx - s / 2)}" y="${n(cy - s / 2)}" width="${n(s)}" height="${n(s)}"${L.white ? ' style="filter:brightness(0) invert(1)"' : ''}${L.size == 1 && L.f.endsWith('png') ? ' style="clip-path:circle(46%)"' : ''}/>`;
+    `<image href="${uri(L.f)}" x="${n(cx + dx - s / 2)}" y="${n(cy - s / 2)}" width="${n(s)}" height="${n(s)}"${L.white ? ' style="filter:brightness(0) invert(1)"' : ''}${L.size == 1 && L.f.endsWith('png') ? ' style="clip-path:circle(46%)"' : /^(apollo|smartlead)\./.test(L.f) ? ' style="clip-path:circle(49%)"' : ''}/>`;
 };
 
 // ---------- scene ----------
@@ -82,6 +85,14 @@ const PROP = {
   tree: (x, y) => `<path d="M${x} ${y}V${y - 12}" ${S}/><ellipse cx="${x}" cy="${y - 25}" rx="13.5" ry="15" fill="${T.prop.tree}" ${S}/>`,
 };
 const key = s => s.split(',').map(Number);
+// Content can move winners: a tower with its own height "h" replaces whatever stood on that cell, and unused stock towers become plain buildings.
+if (Object.values(data.towers).some(t => t.h)) {
+  for (const [k, [h]] of Object.entries(city.towers)) if (!data.towers[k]) city.cells[k] = Math.round(h * .55);
+  city.towers = {};
+  for (const [k, t] of Object.entries(data.towers)) { delete city.cells[k]; city.towers[k] = [t.h]; }
+  const free = c => !data.towers[String(c)];
+  city.props.antenna = city.props.antenna.filter(free); city.props.tank = city.props.tank.filter(free); city.props.board = city.props.board.filter(b => free(b[0])); city.trees = city.trees.filter(free);
+}
 function scene(slide) {
   const full = slide.type != 'category', out = [], items = [];
   const plate = [[0, 0], [N * TW, -N * TH], [0, -2 * N * TH], [-N * TW, -N * TH]];
@@ -107,7 +118,7 @@ function scene(slide) {
     if (!W && full) { add(i, j, box(x, y, 126, BW, white, INK, 2) + windows(x, y, 126, BW, T.glass)); continue; }
     add(i, j, on ? box(x, y, h, BW, P, INK, 2) + windows(x, y, h, BW, P.glass || INK, P.glass ? .75 : .3) : box(x, y, low(h), BW, mute, T.muteLine, 1.6));
     if (!on) continue;
-    badges.push([i + j, badge(slide.camera.x + x * z, slide.camera.y + (y - h) * z, W.logos, r, dy)]);
+    badges.push([i + j, badge(slide.camera.x + x * z, slide.camera.y + (y - h) * z, W.logos, r, dy, (slide.blur || []).includes(k))]);
     if (full && Math.abs(x) * z >= 80) { const ex = x, ey = y - h - dy / z; arcs.push(`<path d="M${apex.map(n).join(' ')}Q${n(ex / 2)} ${n(apex[1] - (110 + .12 * Math.abs(ex) * z) / z)} ${n(ex)} ${n(ey)}" stroke="${P.arc}"/>`);
       if (T.pixel) for (const t of [.3, .62]) { const cy = apex[1] - (110 + .12 * Math.abs(ex) * z) / z, X = ex * t, Y = apex[1] * (1 - t) ** 2 + 2 * cy * t * (1 - t) + ey * t * t; arcs.push(`<rect x="${n(X - 4)}" y="${n(Y - 4)}" width="8" height="8" fill="${P.arc}" stroke="none"/>`); } }
   }
@@ -124,11 +135,11 @@ function scene(slide) {
   const cam = slide.camera;
   return { art: `<g transform="translate(${cam.x} ${cam.y}) scale(${z})">${out.join('')}</g>`, badges: badges.map(b => b[1]).join('') };
 }
-function badge(x, roof, logos, r, dy) {
+function badge(x, roof, logos, r, dy, blur) {
   const cy = roof - dy, off = logos.length > 1 ? r * .71 : 0;
   const pole = `<path d="M${n(x)} ${n(cy + r)}V${n(roof - 4)}" stroke="${INK}" stroke-width="2"/>`;
   const one = (k, q) => { const cx = x + (logos.length > 1 ? (q ? off : -off) : 0), o = r + 4;
-    return `<circle cx="${n(cx + 4)}" cy="${n(cy + 4)}" r="${o}" fill="${INK}"/><circle cx="${n(cx)}" cy="${n(cy)}" r="${o}" fill="#fff"/>${logo(k, cx, cy, r - 1, logos.length > 1 && !q)}<circle cx="${n(cx)}" cy="${n(cy)}" r="${r}" fill="none" stroke="${INK}" stroke-width="2"/>`; };
+    return `<circle cx="${n(cx + 4)}" cy="${n(cy + 4)}" r="${o}" fill="${INK}"/><circle cx="${n(cx)}" cy="${n(cy)}" r="${o}" fill="#fff"/>${blur ? `<clipPath id="b${Math.round(cx)}-${Math.round(cy)}"><circle cx="${n(cx)}" cy="${n(cy)}" r="${r}"/></clipPath><g clip-path="url(#b${Math.round(cx)}-${Math.round(cy)})"><g filter="url(#blur)">${logo(k, cx, cy, r + 5, logos.length > 1 && !q)}</g></g>` : logo(k, cx, cy, r - 1, logos.length > 1 && !q)}<circle cx="${n(cx)}" cy="${n(cy)}" r="${r}" fill="none" stroke="${INK}" stroke-width="2"/>`; };
   const b = logos.map(one).join('');
   return logos.length > 1 ? pole + b : b + pole;
 }
@@ -152,7 +163,7 @@ function mosaic(hue, idx) {
   return o.join('');
 }
 const pixelCloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-14H10V-24H20V-34H30V-44H56V-36H68V-28H78V-14H88V0Z" fill="#fff" stroke="${INK}" stroke-width="2.3"/></g>`;
-const DIGIT = { 1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'], 2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'], 3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'], 4: ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'], 5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'], 6: ['.###.', '#....', '#....', '####.', '#...#', '#...#', '.###.'] };
+const DIGIT = { 1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'], 2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'], 3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'], 4: ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'], 5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'], 6: ['.###.', '#....', '#....', '####.', '#...#', '#...#', '.###.'], 7: ['#####', '....#', '...#.', '...#.', '..#..', '..#..', '..#..'] };
 const digit = (d, x, y, s = 13) => DIGIT[d].map((row, r) => [...row].map((c, q) => c == '#' ? `<rect x="${x + q * s}" y="${y + r * s}" width="${s - 2}" height="${s - 2}" fill="${['#91d8ff', '#60bbff', '#4698f8', '#3876ef', '#2c66f2', '#3f45d0', '#5538c8'][r]}"/>` : '').join('')).join('');
 const cloud = (x, y, s) => T.pixel ? pixelCloud(x, y, s) : `<g transform="translate(${x} ${y}) scale(${s})"><path d="M3 0A17 17 0 0 1 15.2-26.3A20.6 20.6 0 0 1 53.5-33.6A16.4 16.4 0 0 1 82.4-21.4A16.2 16.2 0 0 1 80.3 0Z" fill="#fff" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/></g>`;
 
@@ -162,7 +173,7 @@ const miniLogos = ls => `<svg class="mini" width="${ls.length > 1 ? 68 : 40}" he
 function render(slide, idx) {
   const { art, badges } = scene(slide), num = String(idx + 1).padStart(2, '0') + '/' + String(data.slides.length).padStart(2, '0');
   const top = slide.type == 'cover';
-  const defs = `<defs><linearGradient id="fg${idx}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${top ? 455 : 1201}" y2="${top ? 557 : 1283}"><stop offset="0" stop-color="${top ? '#000' : '#fff'}"/><stop offset="1" stop-color="${top ? '#fff' : '#000'}"/></linearGradient><mask id="m${idx}" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350"><rect width="1080" height="1350" fill="url(#fg${idx})"/></mask></defs>`;
+  const defs = `<defs><filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="fg${idx}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${top ? 455 : 1201}" y2="${top ? 557 : 1283}"><stop offset="0" stop-color="${top ? '#000' : '#fff'}"/><stop offset="1" stop-color="${top ? '#fff' : '#000'}"/></linearGradient><mask id="m${idx}" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350"><rect width="1080" height="1350" fill="url(#fg${idx})"/></mask></defs>`;
   const layer = (inner, z) => `<svg class="layer" style="z-index:${z}" viewBox="0 0 1080 1350" width="1080" height="1350">${inner}</svg>`;
   const pal = c => PAL[data.categories[c].palette].t;
   const cards = (slide.cards || []).map(c => `<div class="card" style="left:${c.x}px;top:${c.y}px;width:${c.w}px"><div class="award" style="background:${pal(slide.cat)}">${esc(c.award)}</div><div class="win">${miniLogos(c.logos)}<b${c.winner.length < 20 ? ' class="one"' : ''}>${esc(c.winner)}</b></div></div>`).join('');
