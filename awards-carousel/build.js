@@ -51,7 +51,7 @@ const LOGO = {
   gemini: { f: 'gemini.svg', size: .66 }, claude: { f: 'claude.svg', size: .72, fill: '#d97757', white: true },
   grokbot: { f: 'grokbot.svg', size: 1.06 },
   canva: { f: 'canva.svg', size: 1 }, apollo: { f: 'apollo.svg', size: 1.02, fill: '#ebf212' }, smartlead: { f: 'smartlead.svg', size: .9, fill: '#6e58f1' },
-  fullenrich: { f: 'fullenrich.svg', size: .7 }, heyreach: { f: 'heyreach.svg', size: 1.15 }, clay: { f: 'clay.svg', size: .98 }, salesfinity: { f: 'salesfinity.svg', size: .9 },
+  fullenrich: { f: 'fullenrich.svg', size: .7 }, heyreach: { f: 'heyreach.svg', size: 1.15 }, clay: { f: 'clay.png', size: .76 }, salesfinity: { f: 'salesfinity.png', size: 1.08, fill: '#4a2bc9' },
 };
 const FILL = {"huddlekit": "#ff5800", "hightouch": "#034a4e", "vimcal": "#050112", "wispr": "#1a1a1a"}; // disc colour behind raster logos that are not on white
 for (const f of fs.readdirSync(at('logos')).filter(f => f != 'avatar.png')) {
@@ -61,7 +61,7 @@ const logo = (k, cx, cy, r, paired) => {
   const L = LOGO[k]; if (!L) throw Error('No logo file for ' + k);
   const s = 2 * r * (paired && L.pairSize || L.size), dx = paired && L.pairDx ? L.pairDx * 2 * r : 0;
   return (L.fill ? `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${L.fill}"/>` : '') +
-    `<image href="${uri(L.f)}" x="${n(cx + dx - s / 2)}" y="${n(cy - s / 2)}" width="${n(s)}" height="${n(s)}"${L.white ? ' style="filter:brightness(0) invert(1)"' : ''}${L.size == 1 && L.f.endsWith('png') ? ' style="clip-path:circle(46%)"' : /^(apollo|smartlead)\./.test(L.f) ? ' style="clip-path:circle(49%)"' : ''}/>`;
+    `<image href="${uri(L.f)}" x="${n(cx + dx - s / 2)}" y="${n(cy - s / 2)}" width="${n(s)}" height="${n(s)}"${L.white ? ' style="filter:brightness(0) invert(1)"' : ''}${L.size == 1 && L.f.endsWith('png') ? ' style="clip-path:circle(46%)"' : /^(apollo|smartlead|salesfinity)\./.test(L.f) ? ' style="clip-path:circle(49%)"' : ''}/>`;
 };
 
 // ---------- scene ----------
