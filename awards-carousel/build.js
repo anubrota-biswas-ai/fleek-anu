@@ -50,6 +50,7 @@ const LOGO = {
   milo: { f: 'milo.svg', size: .62, pairSize: .52, pairDx: -.13, fill: 'url(#milo)' }, openai: { f: 'openai.svg', size: .75 }, notion: { f: 'notion.svg', size: .56 },
   gemini: { f: 'gemini.svg', size: .66 }, claude: { f: 'claude.svg', size: .72, fill: '#d97757', white: true },
   grokbot: { f: 'grokbot.svg', size: 1.06 },
+  obsidian: { f: 'obsidian.svg', size: .7 },
   canva: { f: 'canva.svg', size: 1 }, apollo: { f: 'apollo.svg', size: 1.02, fill: '#ebf212' }, smartlead: { f: 'smartlead.svg', size: .9, fill: '#6e58f1' },
   fullenrich: { f: 'fullenrich.svg', size: .7 }, heyreach: { f: 'heyreach.svg', size: 1.15 }, clay: { f: 'clay.png', size: .76 }, salesfinity: { f: 'salesfinity.png', size: 1.08, fill: '#4a2bc9' },
 };
