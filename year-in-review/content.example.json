@@ -1,0 +1,543 @@
+{
+ "theme": "source",
+ "footer": {
+  "lead": "YEAR",
+  "join": "WITH",
+  "name": "YOUR NAME"
+ },
+ "slides": [
+  {
+   "type": "flock",
+   "seconds": 8,
+   "photo": {
+    "id": "1",
+    "note": "you, outdoors, sky above",
+    "src": "",
+    "hue": 0
+   },
+   "cutout": {
+    "id": "1 cutout",
+    "src": ""
+   },
+   "words": [
+    {
+     "t": "WHAT A",
+     "x": 33,
+     "y": 235,
+     "size": 138,
+     "max": 655
+    },
+    {
+     "t": "YEAR.",
+     "x": 52,
+     "y": 367,
+     "size": 152
+    }
+   ],
+   "tagY": 0.72,
+   "lines": [
+    {
+     "t": "One line that sets the scene",
+     "y": 95,
+     "size": 36
+    },
+    {
+     "t": "What the year was about",
+     "y": 737,
+     "size": 29.5
+    },
+    {
+     "t": "in one short sentence",
+     "y": 771,
+     "size": 29.5
+    },
+    {
+     "t": "(an aside)",
+     "y": 808,
+     "size": 26.5,
+     "f": "it"
+    }
+   ]
+  },
+  {
+   "type": "people",
+   "seconds": 9,
+   "head": [
+    "GREW MY",
+    "AUDIENCE TO"
+   ],
+   "number": "10,000+",
+   "after": "PEOPLE",
+   "sub": "a line about who they are.",
+   "profile": {
+    "handle": "yourhandle",
+    "title": "Your Name | Your title",
+    "stats": [
+     [
+      "000",
+      "posts"
+     ],
+     [
+      "000K",
+      "followers"
+     ],
+     [
+      "000",
+      "following"
+     ]
+    ],
+    "photo": {
+     "id": "2",
+     "note": "",
+     "src": "",
+     "hue": 1
+    }
+   }
+  },
+  {
+   "type": "windows",
+   "seconds": 10,
+   "poster": 0,
+   "head": [
+    "WHERE THE",
+    "WORK HAPPENED."
+   ],
+   "sub": "One supporting line goes here.",
+   "windows": [
+    {
+     "name": "monday.jpg",
+     "photo": {
+      "id": "3A",
+      "note": "where you work",
+      "src": "",
+      "hue": 1
+     }
+    },
+    {
+     "name": "tuesday.mov",
+     "photo": {
+      "id": "3B",
+      "note": "photo or clip",
+      "src": "",
+      "hue": 2
+     }
+    },
+    {
+     "name": "also_tuesday.jpg",
+     "photo": {
+      "id": "3C",
+      "note": "desk or setup",
+      "src": "",
+      "hue": 3
+     }
+    },
+    {
+     "name": "saturday.mov",
+     "photo": {
+      "id": "3D",
+      "note": "photo or clip",
+      "src": "",
+      "hue": 0
+     }
+    },
+    {
+     "name": "love_it.jpg",
+     "photo": {
+      "id": "3E",
+      "note": "you, working",
+      "src": "",
+      "hue": 4
+     }
+    }
+   ]
+  },
+  {
+   "type": "van",
+   "seconds": 10,
+   "photo": {
+    "id": "4",
+    "note": "wide landscape",
+    "src": "",
+    "hue": 4
+   },
+   "cutout": {
+    "id": "4 front",
+    "src": ""
+   },
+   "head": [
+    "TOOK IT",
+    {
+     "t": "ON THE ROAD",
+     "hl": true
+    },
+    "FOR A WHILE."
+   ],
+   "sub": "One supporting line goes here.",
+   "train": [
+    {
+     "id": "4A",
+     "note": "",
+     "src": "",
+     "hue": 0
+    },
+    {
+     "id": "4B",
+     "note": "",
+     "src": "",
+     "hue": 2
+    },
+    {
+     "id": "4C",
+     "note": "",
+     "src": "",
+     "hue": 1
+    },
+    {
+     "id": "4D",
+     "note": "",
+     "src": "",
+     "hue": 5
+    },
+    {
+     "id": "4E",
+     "note": "",
+     "src": "",
+     "hue": 3
+    }
+   ]
+  },
+  {
+   "type": "calendar",
+   "seconds": 9,
+   "photo": {
+    "id": "5",
+    "note": "you at your desk",
+    "src": "",
+    "hue": 3
+   },
+   "head": [
+    {
+     "t": "LAUNCHED A",
+     "hl": true
+    },
+    "30-DAY",
+    "PROJECT."
+   ],
+   "sub": [
+    "One supporting line,",
+    "or two."
+   ]
+  },
+  {
+   "type": "barbell",
+   "seconds": 8,
+   "photos": [
+    {
+     "id": "6A",
+     "note": "photo or clip",
+     "src": "",
+     "hue": 5
+    },
+    {
+     "id": "6B",
+     "note": "photo or clip",
+     "src": "",
+     "hue": 3
+    },
+    {
+     "id": "6C",
+     "note": "photo or clip",
+     "src": "",
+     "hue": 1
+    },
+    {
+     "id": "6D",
+     "note": "photo or clip",
+     "src": "",
+     "hue": 2
+    }
+   ],
+   "head": [
+    "KEPT UP",
+    "A HABIT, TOO."
+   ],
+   "sub": "One supporting line goes here."
+  },
+  {
+   "type": "orbit",
+   "seconds": 12,
+   "photo": {
+    "id": "7",
+    "note": "close-up of you",
+    "src": "",
+    "hue": 2
+   },
+   "cutout": {
+    "id": "7 cutout",
+    "src": ""
+   },
+   "brands": [
+    {
+     "name": "Brand 1",
+     "src": ""
+    },
+    {
+     "name": "Brand 2",
+     "src": ""
+    },
+    {
+     "name": "Brand 3",
+     "src": ""
+    },
+    {
+     "name": "Brand 4",
+     "src": ""
+    },
+    {
+     "name": "Brand 5",
+     "src": ""
+    },
+    {
+     "name": "Brand 6",
+     "src": ""
+    },
+    {
+     "name": "Brand 7",
+     "src": ""
+    },
+    {
+     "name": "Brand 8",
+     "src": ""
+    }
+   ],
+   "head": [
+    "WORKED WITH",
+    "SOME",
+    {
+     "t": "GREAT BRANDS.",
+     "hl": true
+    }
+   ],
+   "sub": "One supporting line goes here."
+  },
+  {
+   "type": "tickets",
+   "seconds": 10,
+   "head": [
+    "TWO TRIPS",
+    "THIS YEAR."
+   ],
+   "sub": [
+    "One supporting line,",
+    "or two."
+   ],
+   "passes": [
+    {
+     "place": "CITY",
+     "year": "2026",
+     "stamp": "FOR WORK",
+     "photos": [
+      {
+       "id": "8A1",
+       "note": "",
+       "src": "",
+       "hue": 0
+      },
+      {
+       "id": "8A2",
+       "note": "",
+       "src": "",
+       "hue": 2
+      },
+      {
+       "id": "8A3",
+       "note": "",
+       "src": "",
+       "hue": 4
+      }
+     ]
+    },
+    {
+     "place": "CITY",
+     "year": "2026",
+     "stamp": "FOR WORK",
+     "photos": [
+      {
+       "id": "8B1",
+       "note": "",
+       "src": "",
+       "hue": 1
+      },
+      {
+       "id": "8B2",
+       "note": "",
+       "src": "",
+       "hue": 3
+      },
+      {
+       "id": "8B3",
+       "note": "",
+       "src": "",
+       "hue": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "camera",
+   "seconds": 10,
+   "poster": 0.4,
+   "head": [
+    "SHOT A FEW",
+    "CAMPAIGNS."
+   ],
+   "sub": "One supporting line goes here.",
+   "photos": [
+    {
+     "id": "9A",
+     "note": "",
+     "src": "",
+     "hue": 0
+    },
+    {
+     "id": "9B",
+     "note": "",
+     "src": "",
+     "hue": 2
+    },
+    {
+     "id": "9C",
+     "note": "",
+     "src": "",
+     "hue": 5
+    },
+    {
+     "id": "9D",
+     "note": "",
+     "src": "",
+     "hue": 4
+    },
+    {
+     "id": "9E",
+     "note": "",
+     "src": "",
+     "hue": 1
+    }
+   ]
+  },
+  {
+   "type": "flowers",
+   "seconds": 9,
+   "head": [
+    "GAVE SOMETHING",
+    "BACK."
+   ],
+   "photos": [
+    {
+     "id": "10A",
+     "note": "group photo",
+     "src": "",
+     "hue": 0
+    },
+    {
+     "id": "10B",
+     "note": "photo or clip",
+     "src": "",
+     "hue": 2
+    },
+    {
+     "id": "10C",
+     "note": "photo or clip",
+     "src": "",
+     "hue": 1
+    }
+   ]
+  },
+  {
+   "type": "company",
+   "seconds": 9,
+   "photo": {
+    "id": "11",
+    "note": "you and your co-founder",
+    "src": "",
+    "hue": 3
+   },
+   "logo": {
+    "name": "yourco",
+    "src": ""
+   },
+   "head": [
+    "STARTED",
+    {
+     "t": "SOMETHING NEW",
+     "hl": true
+    },
+    "TOGETHER."
+   ],
+   "sub": "One supporting line goes here."
+  },
+  {
+   "type": "flock",
+   "seconds": 9,
+   "seed": 19,
+   "photo": {
+    "id": "12",
+    "note": "you, outdoors, sky above",
+    "src": "",
+    "hue": 0
+   },
+   "cutout": {
+    "id": "12 cutout",
+    "src": ""
+   },
+   "words": [
+    {
+     "t": "2027.",
+     "x": 66,
+     "y": 360,
+     "size": 226
+    }
+   ],
+   "figX": 385,
+   "figY": 705,
+   "figH": 375,
+   "tagY": 0.6,
+   "tagX": 0.2,
+   "lines": [
+    {
+     "t": "Thank you for this year",
+     "y": 69,
+     "size": 29
+    },
+    {
+     "t": "an aside",
+     "y": 103,
+     "size": 27,
+     "f": "itb"
+    },
+    {
+     "t": "HERE’S TO",
+     "y": 170,
+     "size": 58,
+     "hl": true
+    },
+    {
+     "t": "More of this.",
+     "y": 736,
+     "size": 31
+    },
+    {
+     "t": "More of that.",
+     "y": 775,
+     "size": 31
+    },
+    {
+     "t": "More of everything.",
+     "y": 814,
+     "size": 31
+    }
+   ]
+  }
+ ]
+}

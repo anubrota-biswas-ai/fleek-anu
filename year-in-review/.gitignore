@@ -1,0 +1,5 @@
+# Personal content and photos stay out of this public repo.
+content.json
+photos/*
+!photos/.gitkeep
+export/
