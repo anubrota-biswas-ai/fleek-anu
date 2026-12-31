@@ -1,9 +1,8 @@
 {
- "theme": "source",
+ "theme": "milo",
  "footer": {
-  "lead": "YEAR",
-  "join": "WITH",
-  "name": "YOUR NAME"
+  "name": "Your Name",
+  "role": "Your role, Company"
  },
  "slides": [
   {
@@ -494,9 +493,10 @@
    "words": [
     {
      "t": "2027.",
-     "x": 66,
+     "x": 72,
      "y": 360,
-     "size": 226
+     "size": 212,
+     "max": 580
     }
    ],
    "figX": 385,

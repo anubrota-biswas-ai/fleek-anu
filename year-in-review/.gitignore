@@ -3,3 +3,4 @@ content.json
 photos/*
 !photos/.gitkeep
 export/
+content.source.json

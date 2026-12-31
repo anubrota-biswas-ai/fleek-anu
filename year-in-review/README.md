@@ -25,4 +25,9 @@ Copy `content.example.json` to `content.json`. Every photo slot has an `id`, sho
 
 ## Style
 
-Colours live in `THEMES` in `engine.js`. Type is Inter (display cut) and JetBrains Mono, both under the SIL Open Font License. Each slide is a function of time in `DRAW`, so the last frame meets the first.
+Set `"theme"` in the content file:
+
+- `milo`: Host Grotesk, blue/violet/sky palette, 3:1 brick mosaics, Milo mark in the footer and on slide 11. Footer content is `{ "name", "role" }`.
+- `source`: red, coral and cream with a fine grid, Inter. Footer content is `{ "lead", "join", "name" }`.
+
+Layouts and motion are identical in both. Colours, fonts and mosaic ramps live in `THEMES` in `engine.js`. In the Milo theme, a headline's lines shrink together so they stay one size. Host Grotesk, Inter and JetBrains Mono are under the SIL Open Font License. Each slide is a function of time in `DRAW`, so the last frame meets the first.
